@@ -6,7 +6,7 @@ import { ANO_MIN, ANO_MAX, REGIOES, REGIOES4, RENDA, RESIDUO, RESIDUO_CORES, RAM
          fmt, fmtPop, fmtR, marcasLog, rotuloLog, tip } from "./base.js";
 import { meuPais, COR_MEU_PAIS } from "./meupais.js";
 
-// A cor pela distância até a curva só faz sentido quando o eixo horizontal é a renda, porque a
+// A cor pela distância até a linha só faz sentido quando o eixo horizontal é a renda, porque a
 // pergunta do site é se o país vive mais ou menos do que a renda dele prevê. Com outro eixo
 // horizontal, a cor volta a ser a da região.
 // A cor por indicador vem no formato "ind:<coluna>", como "ind:fecundidade".
@@ -24,7 +24,7 @@ export function legendaIndicador(D, c) {
     `<span>${fmt(ext[1])} ${D.META[c].unidade}${D.ehLog(c) ? ", escala log" : ""}</span></span>`;
 }
 
-// Legenda da cor pela distância até a curva, em HTML. Com a expectativa de vida no eixo vertical,
+// Legenda da cor pela distância até a linha, em HTML. Com a expectativa de vida no eixo vertical,
 // o texto fala em viver mais ou menos. Com outros indicadores, fala em ficar acima ou abaixo.
 export function legendaResiduo(D, y) {
   const vida = y === "expectativa_vida";
@@ -36,7 +36,7 @@ export function legendaResiduo(D, y) {
 }
 
 export function criarBolhas(svgNo, D, { aoClicar = () => {}, aoArrastarAno = null, alturaMax = 560,
-                                        alturaLivre = () => Infinity, aoEscolherEixo = null } = {}) {
+                                        alturaLivre = () => Infinity, proporcaoLarga = 0.66, aoEscolherEixo = null } = {}) {
   const svg = d3.select(svgNo);
   const g = svg.append("g");
   const gGradeX = g.append("g").attr("class", "grade");
@@ -48,7 +48,7 @@ export function criarBolhas(svgNo, D, { aoClicar = () => {}, aoArrastarAno = nul
   const idCorte = "corte-" + Math.random().toString(36).slice(2);
   const corte = svg.append("defs").append("clipPath").attr("id", idCorte).append("rect");
   const curva = g.append("path").attr("class", "curva").attr("fill", "none").attr("clip-path", `url(#${idCorte})`);
-  // Eixo próprio do modo fila, em que as bolhas ficam ordenadas pela distância até a curva.
+  // Eixo das bolhas ordenadas pela distância até a linha.
   const gFila = g.append("g").attr("class", "fila").attr("opacity", 0).attr("pointer-events", "none");
   const gFilaEixo = gFila.append("g").attr("class", "eixo");
   const filaZero = gFila.append("line").attr("class", "curva");
@@ -182,7 +182,7 @@ export function criarBolhas(svgNo, D, { aoClicar = () => {}, aoArrastarAno = nul
   function montar(dur) {
     const W = svgNo.clientWidth || 600;
     // Em tela estreita o gráfico fica mais alto que largo, para as bolhas não se amontoarem.
-    const proporcao = W < 600 ? 1.05 : 0.66;
+    const proporcao = W < 600 ? 1.05 : proporcaoLarga;
     const H = Math.max(100, Math.min(alturaMax, Math.max(260, W * proporcao), alturaLivre()));
     const m = { t: 14, r: 14, b: 50, l: 50 };
     svg.attr("height", H).attr("viewBox", `0 0 ${W} ${H}`);
@@ -237,8 +237,8 @@ export function criarBolhas(svgNo, D, { aoClicar = () => {}, aoArrastarAno = nul
     const b = d3.sum(pts, p => (p[0] - mx) * (p[1] - my)) / d3.sum(pts, p => (p[0] - mx) ** 2);
     return { mx, my, b, ext: d3.extent(pts, p => p[0]) };
   }
-  // Distância vertical entre o país e a curva, na unidade do eixo vertical. Positiva quando o país
-  // fica acima da curva.
+  // Distância vertical entre o país e a linha, na unidade do eixo vertical. Positiva quando o país
+  // fica acima da linha.
   function residuo(c, vx, vy) {
     if (!c || vx == null || vy == null || (D.ehLog(estado.x) && vx <= 0)) return null;
     return vy - (c.my + c.b * (lx(vx) - c.mx));
@@ -272,7 +272,7 @@ export function criarBolhas(svgNo, D, { aoClicar = () => {}, aoArrastarAno = nul
     return limites.get(chave);
   }
 
-  // Posições do modo fila. Cada país vai para o x da sua distância até a curva, e uma simulação de
+  // As bolhas ficam lado a lado. A distância até a linha define a posição horizontal. Uma simulação de
   // colisão empilha os países com valores parecidos. A conta é guardada, porque o desenho se
   // repete a cada movimento do mouse.
   let cacheFila = { chave: null };
@@ -308,19 +308,19 @@ export function criarBolhas(svgNo, D, { aoClicar = () => {}, aoArrastarAno = nul
     // Em tela estreita os rótulos longos se encontram no meio, então entram os curtos.
     const curto = W < 600;
     filaEsq.attr("x", m.l + 4).attr("y", m.t + 12)
-      .text(vida ? (curto ? "Vive menos" : "Vive menos do que a renda prevê") : "Abaixo da curva");
+      .text(vida ? (curto ? "Vive menos" : "Vive menos do que a renda prevê") : "Abaixo da linha");
     filaDir.attr("x", W - m.r - 4).attr("y", m.t + 12)
-      .text(vida ? (curto ? "Vive mais" : "Vive mais do que a renda prevê") : "Acima da curva");
+      .text(vida ? (curto ? "Vive mais" : "Vive mais do que a renda prevê") : "Acima da linha");
     filaTitulo.attr("x", (m.l + W - m.r) / 2).attr("y", H - 6)
-      .text(`Distância até a curva (${D.META[estado.y].unidade})`);
+      .text(`Distância até a linha (${D.META[estado.y].unidade})`);
   }
-  // Troca entre o gráfico de dispersão e a fila, apagando os eixos de um e mostrando os do outro.
+  // A troca de disposição oculta os eixos anteriores e exibe os novos.
   let filaVisivel = false;
   function alternarEixos(fila, dur) {
     if (fila === filaVisivel) return;
     filaVisivel = fila;
     // A transição tem nome próprio. Sem ele, a transição dos eixos feita em montar() interrompe
-    // esta, e os eixos ficam presos meio apagados depois que a fila sai.
+    // esta, e os eixos ficam presos meio apagados depois da volta à dispersão.
     const tr = s => dur ? s.transition("opacidade").duration(dur) : s.interrupt("opacidade");
     for (const s of [gGradeX, gGradeY, gEixoX, gEixoY, rotX, rotY, textoR, anoFundo]) tr(s).attr("opacity", fila ? 0 : 1);
     tr(gFila).attr("opacity", fila ? 1 : 0);
@@ -342,7 +342,7 @@ export function criarBolhas(svgNo, D, { aoClicar = () => {}, aoArrastarAno = nul
       // Países fora do filtro das coordenadas paralelas quase somem.
       if (estado.filtro && !estado.filtro.has(d.iso3)) return 0.06;
       if (estado.foco && grupo(d) !== estado.foco) return 0.1;
-      // Na cor pela distância até a curva, a cor é a mensagem, então o resto apaga menos.
+      // Na cor pela distância até a linha, a cor é a mensagem, então o resto apaga menos.
       if (sel.size && !realce(d) && !estado.foco) return modoCor(estado) === "residuo" ? 0.6 : 0.22;
       return 0.86;
     };
@@ -367,10 +367,12 @@ export function criarBolhas(svgNo, D, { aoClicar = () => {}, aoArrastarAno = nul
       .on("mouseenter", (ev, d) => { sobre = d.iso3; desenhar(); })
       .on("mousemove", (ev, d) => {
         const real = D.linhaDe.get(d.iso3).get(anoInteiro());
-        tip.mostrar(ev, `<b>${d.pais}</b><span class="tip-sub">${REGIOES[d.regiao]?.nome ?? ""}, ${anoInteiro()}</span>` +
-          `<dl><dt>${D.META[estado.x].nome}</dt><dd>${fmt(real?.[estado.x])}</dd>` +
-          `<dt>${D.META[estado.y].nome}</dt><dd>${fmt(real?.[estado.y])}</dd>` +
-          `<dt>População</dt><dd>${fmtPop(real?.populacao)}</dd>` + linhasExtras(real) + linhaResiduo(real) + `</dl>`);
+        const regiao = REGIOES4[d.regiao4]?.nome ?? REGIOES[d.regiao]?.nome;
+        const corRegiao = REGIOES4[d.regiao4]?.cor ?? TINTA_2;
+        tip.mostrar(ev, `<b class="tip-bolha-nome">${d.pais}</b>` +
+          `<span class="tip-sub tip-bolha-regiao"><span class="bola" aria-hidden="true" style="--c:${corRegiao}"></span>` +
+          `${regiao ? regiao + ", " : ""}${anoInteiro()}</span><dl>` +
+          linhasIndicadores(real) + linhaResiduo(real) + "</dl>");
       })
       .on("mouseleave", () => { sobre = null; tip.esconder(); desenhar(); })
       .on("click", (ev, d) => aoClicar(d.iso3))
@@ -422,7 +424,7 @@ export function criarBolhas(svgNo, D, { aoClicar = () => {}, aoArrastarAno = nul
       const medida = gNotas.append("text").attr("class", "nota-bolha").text(n.texto);
       const largura = medida.node().getComputedTextLength();
       medida.remove();
-      // Na fila, as notas ficam logo acima ou logo abaixo do país, alternando, para duas notas não
+      // Com as bolhas lado a lado, as notas ficam logo acima ou logo abaixo do país, alternando, para duas notas não
       // se encontrarem no meio da faixa, onde as bolhas se juntam.
       if (fila) {
         const acima = k % 2 === 0;
@@ -466,22 +468,33 @@ export function criarBolhas(svgNo, D, { aoClicar = () => {}, aoArrastarAno = nul
     return { ano, visiveis: pts.length, ausentes: [...sel].filter(i => !pts.some(p => p.iso3 === i)) };
   }
 
-  // Linhas do tooltip para os indicadores do tamanho e da cor, quando não são a população.
-  function linhasExtras(real) {
-    const cols = [colunaTamanho(estado), modoCor(estado) === "indicador" ? colunaCor(estado) : null]
-      .filter(c => c && c !== "populacao" && c !== estado.x && c !== estado.y);
-    return [...new Set(cols)].map(c => `<dt>${D.META[c].nome}</dt><dd>${fmt(real?.[c])}</dd>`).join("");
+  function linhasIndicadores(real) {
+    const cols = [estado.x, estado.y, "populacao", colunaTamanho(estado)];
+    if (modoCor(estado) === "indicador") cols.push(colunaCor(estado));
+    return [...new Set(cols)].map(c => {
+      const v = real?.[c];
+      const nome = c === "pib_pc_ppp" ? CURTO[c] : D.META[c].nome;
+      let valor = "sem dado";
+      if (v != null) {
+        if (c === "pib_pc_ppp") valor = `US$ ${pt.format(",.0f")(v)} (PPC)`;
+        else if (c === "populacao") valor = fmtPop(v);
+        else valor = `${fmt(v)} ${D.META[c].unidade}`;
+      }
+      return `<dt>${nome}</dt><dd>${valor}</dd>`;
+    }).join("");
   }
-  // Linha do tooltip que diz quanto o país fica acima ou abaixo da curva no ano inteiro.
+  // Linha do tooltip que diz quanto o país fica acima ou abaixo da linha no ano inteiro.
   function linhaResiduo(real) {
     if (!coefAtual || !real) return "";
     const r = residuo(coefAtual, real[estado.x], real[estado.y]);
     if (r == null) return "";
+    const magnitude = fmt(Math.abs(r));
     const unidade = D.META[estado.y].unidade;
+    const medida = unidade === "anos" && Math.abs(r) < 2 ? "ano" : unidade;
     const vida = estado.y === "expectativa_vida";
-    const texto = Math.abs(r) < 0.05 ? "Em cima da curva"
-      : `${fmt(Math.abs(r))} ${unidade} ${r > 0 ? "acima" : "abaixo"}`;
-    return `<dt>${vida ? "Comparado ao que a renda prevê" : "Distância até a curva"}</dt><dd>${texto}</dd>`;
+    const texto = Math.abs(r) < 0.05 ? "Sobre a linha"
+      : `${magnitude} ${medida} ${r > 0 ? "acima" : "abaixo"}`;
+    return `<dt>${vida ? "Comparado ao que a renda prevê" : "Distância até a linha"}</dt><dd>${texto}</dd>`;
   }
 
   return {

@@ -120,7 +120,7 @@ export function iniciarPainel(D) {
   }
 
   function legenda() {
-    // Na cor pela distância até a curva e na cor por indicador, a legenda é uma escala contínua,
+    // Na cor pela distância até a linha e na cor por indicador, a legenda é uma escala contínua,
     // sem botões de grupo.
     const modo = modoCor(estado);
     const continua = modo === "residuo" ? legendaResiduo(D, estado.y)
@@ -531,8 +531,7 @@ export function iniciarPainel(D) {
       .order();
     const fora = D.info.size - new Set(mundo.features.map(f => f.id).filter(Boolean)).size;
     $("notaMapa").textContent = "A cor é o valor do indicador do eixo vertical, e a hachura quer dizer sem dado. " +
-      `Clique num país para acompanhá-lo. ${fora} países pequenos demais para o mapa aparecem só no ranking. ` +
-      "O mapa usa a projeção Equal Earth, que mantém a proporção entre as áreas dos países.";
+      `Clique num país para acompanhá-lo. ${fora} países pequenos demais para o mapa aparecem só no ranking.`;
   }
 
   // ---------- Ranking ----------

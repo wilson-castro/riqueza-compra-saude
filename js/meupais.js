@@ -4,14 +4,14 @@
 
 import { ESCURO } from "./tema.js";
 
-// Magenta, um matiz que não aparece nas regiões nem na escala da distância até a curva. No teste
+// Magenta, um matiz que não aparece nas regiões nem na escala da distância até a linha. No teste
 // de daltonismo ele fica perto do limite com o verde-água, então o país do leitor também ganha um
 // contorno mais grosso e o nome em negrito.
 export const COR_MEU_PAIS = ESCURO ? "#ec4fa3" : "#d6007f";
 
-// Na primeira visita o país é o Brasil. Se o leitor tira o Brasil sem escolher outro, a página
-// guarda uma marca vazia, para não trazer o Brasil de volta na visita seguinte.
-const CHAVE = "riqueza-compra-saude:meu-pais";
+// A chave desta versão começa com o Brasil como padrão. Se o leitor tirar o país, a página
+// guarda a escolha vazia para a próxima visita.
+const CHAVE = "riqueza-compra-saude:meu-pais:v2";
 const PADRAO = "BRA";
 const ouvintes = [];
 let atual = PADRAO;
@@ -20,14 +20,14 @@ try {
   if (salvo !== null) atual = salvo || null;
 } catch { /* navegador sem localStorage */ }
 
-// Um país sem nenhum valor de PIB por pessoa nunca aparece no gráfico de bolhas, que é o centro da
+// Um país sem nenhum valor de PIB per capita nunca aparece no gráfico de bolhas, que é o centro da
 // história e do painel. Por isso ele não pode ser o país do leitor. A função devolve o motivo, para
 // a busca e o mapa mostrarem ao leitor por que o país está desabilitado.
 export function motivoIndisponivel(D, iso3) {
   if (!D.info.has(iso3)) return "Sem dados do Banco Mundial";
   const serie = D.linhaDe.get(iso3);
   return [...serie.values()].some(d => D.valido(d, "pib_pc_ppp")) ? null
-    : "Sem PIB por pessoa, não aparece no gráfico de bolhas";
+    : "Sem dados de PIB per capita em toda a série";
 }
 
 export const meuPais = {

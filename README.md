@@ -53,20 +53,21 @@ Jekyll, o gerador de sites que ele usa por padrão.
 - `estilo.css` tem cores, tipos e o layout, incluindo o de celular.
 - `js/historia.js` define o que o gráfico mostra em cada passo da história (a lista `PASSOS`), além
   dos gráficos da COVID-19 e do Brasil. Cada passo diz os eixos, o ano, os países em destaque, o
-  modo de cor, se as bolhas ficam espalhadas ou em fila e as notas que aparecem dentro do gráfico.
+  modo de cor, a disposição das bolhas e as notas dentro do gráfico.
 - `js/bolhas.js` é o gráfico de bolhas usado na história e no painel. Ele pinta as bolhas pela
-  região, pelo grupo de renda ou pela distância até a curva de tendência, e sabe reorganizar as
-  bolhas numa fila ordenada por essa distância.
+  região, pelo grupo de renda ou pela distância até a linha de tendência. Também organiza as
+  bolhas lado a lado pela distância até a linha.
 - `js/meupais.js` guarda o país que o leitor escolhe no alto da página. Esse país fica destacado em
-  todos os gráficos, e a escolha fica salva no navegador.
+  todos os gráficos. A chave desta versão guarda a escolha no navegador e começa com o Brasil como padrão.
+- `js/mapaMeuPais.js` monta o mapa de escolha e marca os países com dados indisponíveis.
 - `js/destaque.js` é a busca de países com chips, usada em vários gráficos.
 - `js/explorar.js` é o painel livre, com bolhas, matriz de correlação, linhas, coordenadas paralelas,
   mapa, ranking e tabela. O filtro feito nas coordenadas paralelas vale também para as bolhas, o
   mapa e o ranking.
   Nas bolhas, o leitor escolhe o indicador de cada eixo, do tamanho e da cor. As linhas mostram o
   valor ou a diferença para o mundo.
-- `js/tema.js` guarda a escolha do tema (claro, escuro ou do sistema) e monta o seletor no alto
-  da página. O script pequeno no começo de `index.html` aplica o tema antes de a página aparecer.
+- `js/tema.js` guarda a escolha do tema (claro, escuro ou do sistema) e monta o seletor no
+  cabeçalho. O script pequeno no começo de `index.html` aplica o tema antes de a página aparecer.
 - `favicon.svg` é o ícone da aba do navegador.
 - `js/ferramentas.js` mostra o botão flutuante de controles no canto inferior direito e abre a
   barra de controles do painel por cima dos gráficos.

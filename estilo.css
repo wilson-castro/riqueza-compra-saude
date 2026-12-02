@@ -131,16 +131,26 @@ input[type=checkbox], input[type=radio] { accent-color: var(--md-primary); width
 /* ---------- Abertura ---------- */
 /* A abertura ocupa a primeira tela, sem caixa em volta, com o texto alinhado à esquerda. */
 .abertura { padding: 0 var(--margem); display: flex; flex-direction: column; }
-.abertura-texto { padding: 12vh 0 0; display: flex; flex-direction: column; }
+.cabecalho {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
+  padding: 8px var(--margem); border-bottom: 1px solid var(--md-outline-variant);
+}
+.cabecalho small { color: var(--md-on-surface-variant); }
+.abertura-texto { padding: clamp(2rem, 7vh, 5rem) 0 0; display: flex; flex-direction: column; }
+.comecar {
+  align-self: flex-start; gap: 8px; margin-top: clamp(1.25rem, 4vh, 2.5rem);
+  min-height: 48px; text-decoration: none;
+}
+.comecar svg { width: 1.25rem; height: 1.25rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .abertura h1 {
   font-size: clamp(3rem, 8vw, 7rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.05;
-  margin-bottom: 2.5rem; max-width: 12ch; color: var(--md-on-surface);
+  margin-bottom: clamp(1.25rem, 4vh, 2.5rem); max-width: 17ch; color: var(--md-on-surface);
 }
 .abertura-pe { display: grid; grid-template-columns: minmax(0, 60rem); }
 .abertura-pe .linha-fina { max-width: 38rem; }
 .linha-fina { font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.5; margin: 0; color: var(--md-on-surface-variant); }
 
-/* Convite para rolar, como um link simples no pé da primeira tela. */
 /* Convite para começar a história, em destaque no fim da abertura. */
 .convite {
   display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin: 6vh 0 5vh; padding: 20px 24px;
@@ -151,7 +161,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--md-primary); width
 .convite .botao-principal { text-decoration: none; height: 48px; padding: 0 28px; font-size: 1rem; }
 /* Guia de uso em três passos, logo abaixo do texto de abertura. */
 .como-usar { list-style: none; counter-reset: passo; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 32px; margin: 2.5rem 0 0; padding: 0; max-width: 60rem; }
+  gap: 20px clamp(16px, 3vw, 40px); margin: clamp(1.25rem, 4vh, 2.5rem) 0 0; padding: 0; max-width: 60rem; }
 @media (max-width: 700px) { .como-usar { grid-template-columns: 1fr; } }
 .como-usar li { counter-increment: passo; position: relative; padding-left: 3rem; display: flex; flex-direction: column; gap: 2px; }
 .como-usar li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%;
@@ -171,28 +181,27 @@ input[type=checkbox], input[type=radio] { accent-color: var(--md-primary); width
 
 /* ---------- História guiada ---------- */
 .historia {
-  display: grid; grid-template-columns: minmax(18rem, 27rem) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 0 clamp(24px, 3vw, 48px); padding: 0 var(--margem);
 }
 .historia-grafico { grid-column: 2; grid-row: 1; }
-.historia-passos { grid-column: 1; grid-row: 1; padding: 34vh 0 44vh 36px; position: relative; }
+.historia-passos { grid-column: 1; grid-row: 1; padding-left: 36px; position: relative; }
 
 /* Linha do tempo ao lado dos textos. A parte colorida cresce conforme a página rola, e cada
    parte do texto tem um ponto na linha. */
 .trilho-historia {
-  position: absolute; left: 9px; top: calc(34vh + 1.9rem); bottom: 44vh; width: 4px;
+  position: absolute; left: 9px; top: 50dvh; bottom: 50dvh; width: 4px;
   border-radius: 999px; background: var(--md-secondary-container);
 }
 .trilho-historia i { display: block; width: 100%; height: 0; border-radius: 999px; background: var(--md-primary); }
-.passo { position: relative; }
-.passo::before {
+.passo-texto::before {
   /* O centro do ponto fica no centro do trilho. O trilho vai de 9 a 13 px, e o texto começa em 36 px. */
-  content: ""; position: absolute; left: -33px; box-sizing: border-box; top: 1.75rem; width: 16px; height: 16px; border-radius: 50%;
+  content: ""; position: absolute; left: -33px; box-sizing: border-box; top: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%;
   background: var(--md-surface-lowest); border: 3px solid var(--md-outline);
   transition: background 0.4s, border-color 0.4s;
 }
-.passo.passado::before { border-color: var(--md-primary); background: var(--md-primary); }
-.passo.ativo::before { border-color: var(--md-primary); background: var(--md-primary-container); animation: pulso 2s ease-out infinite; }
+.passo.passado .passo-texto::before { border-color: var(--md-primary); background: var(--md-primary); }
+.passo.ativo .passo-texto::before { border-color: var(--md-primary); background: var(--md-primary-container); animation: pulso 2s ease-out infinite; }
 @keyframes pulso {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--md-primary) 35%, transparent); }
   100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--md-primary) 0%, transparent); }
@@ -236,16 +245,17 @@ input[type=checkbox], input[type=radio] { accent-color: var(--md-primary); width
 
 /* Cada parte do texto fica solta na página. A parte ativa ganha opacidade cheia. */
 .passo {
-  margin: 0 0 78vh; padding: 20px 0 8px; opacity: 0.8;
+  min-height: 100dvh; display: grid; align-content: center; padding: 12px 0; opacity: 0.8;
   transition: opacity 0.5s var(--curva-padrao);
 }
-.passo:last-child { margin-bottom: 0; }
+.passo-texto { position: relative; }
+.passo-texto p:last-child { margin-bottom: 0; }
 .passo.ativo { opacity: 1; }
 .passo h2 { font-size: 1.5rem; line-height: 2rem; margin-bottom: 0.75rem; }
 .passo p { color: var(--md-on-surface-variant); }
 @media (prefers-reduced-motion: reduce) {
   .passo { transition: none; }
-  .passo.ativo::before, .convite-roda i { animation: none; }
+  .passo.ativo .passo-texto::before, .convite-roda i { animation: none; }
 }
 
 /* ---------- Capítulos com texto e figura ---------- */
@@ -442,6 +452,13 @@ svg { display: block; width: 100%; overflow: visible; user-select: none; font-fa
 }
 .tip b { display: block; font: 500 0.875rem/1.25rem var(--fonte); color: var(--md-on-surface); }
 .tip .tip-sub { display: block; margin-bottom: 4px; }
+.tip .tip-bolha-nome { font-weight: 700; }
+.tip .tip-bolha-regiao {
+  display: flex; align-items: center; gap: 6px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant);
+  font-size: 0.75rem;
+}
+.tip-bolha-regiao .bola { flex: none; margin: 0; }
 .tip dl { display: grid; grid-template-columns: auto auto; gap: 2px 14px; margin: 4px 0 0; }
 .tip dd { margin: 0; text-align: right; font-weight: 500; color: var(--md-on-surface); font-variant-numeric: tabular-nums; }
 .tip i { display: block; margin-top: 6px; color: var(--md-primary); font-style: normal; font: 500 0.75rem/1rem var(--fonte); }
@@ -460,17 +477,18 @@ svg { display: block; width: 100%; overflow: visible; user-select: none; font-fa
   .grafico-fixo { position: static; height: 64vh; padding: 0; }
   .cartao-grafico { padding: 4px 0; }
   .historia-passos { position: relative; z-index: 2; padding: 30vh 0 30vh; }
-  .passo { padding: 16px 4px 6px; margin-bottom: 80vh; opacity: 1; background: var(--md-surface-lowest);
+  .passo { min-height: 0; display: block; padding: 16px 4px 6px; margin-bottom: 80vh; opacity: 1; background: var(--md-surface-lowest);
            border-top: 2px solid var(--md-primary); }
+  .passo:last-child { margin-bottom: 0; }
   .passo h2 { font-size: 1.375rem; line-height: 1.75rem; }
-  .trilho-historia, .passo::before { display: none; }
+  .trilho-historia, .passo-texto::before { display: none; }
   .legenda-estatica { gap: 2px 10px; }
   .escala-div { margin-left: 0; }
   .barra { padding: 16px 0; }
   .alternador label { padding: 0 14px; }
 }
 
-/* Escala da cor pela distância até a curva, usada na história e no painel. */
+/* Escala da cor pela distância até a linha, usada na história e no painel. */
 .escala-residuo { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .escala-residuo i { width: 120px; height: 8px; border-radius: 999px; }
 
@@ -490,12 +508,12 @@ svg { display: block; width: 100%; overflow: visible; user-select: none; font-fa
 .menu-eixo li.ativa { background: color-mix(in srgb, var(--md-on-surface) 10%, transparent); }
 .menu-eixo li[aria-selected=true] { font-weight: 500; color: var(--md-primary); }
 
-/* Escolha do país do leitor, na abertura. */
 /* Escolha do país do leitor, na abertura, com a busca em cima e o mapa embaixo. */
 .meu-pais { margin-top: 6vh; padding-top: 28px; border-top: 1px solid var(--md-outline-variant); }
 .meu-pais h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.25; margin-bottom: 0.5rem; }
 .meu-pais .escolha-paises { margin: 16px 0 12px; }
 #mapaMeuPais { margin-top: 8px; }
+.nota-projecao { margin-top: 4px; }
 .pais-escolha { stroke: var(--halo); stroke-width: 0.5; cursor: pointer; }
 .pais-escolha:not(.indisponivel):hover { stroke: var(--md-on-surface); stroke-width: 1.5; }
 .pais-escolha.indisponivel { cursor: not-allowed; }
@@ -613,9 +631,9 @@ svg { display: block; width: 100%; overflow: visible; user-select: none; font-fa
 }
 
 
-/* Seletor de tema, no alto da abertura. Cada opção tem 44 px de altura, o tamanho mínimo de alvo
+/* Seletor de tema no cabeçalho. Cada opção tem 44 px de altura, o tamanho mínimo de alvo
    recomendado para toque. */
-.seletor-tema { display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding-top: 16px; }
+.seletor-tema { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex-wrap: wrap; }
 .rotulo-tema { font: 500 0.875rem/1.25rem var(--fonte); color: var(--md-on-surface-variant); margin-right: 8px; }
 .seletor-tema button {
   min-height: 44px; padding: 0 16px; border: 1px solid var(--md-outline); background: transparent; cursor: pointer;

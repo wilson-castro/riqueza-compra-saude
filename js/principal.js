@@ -29,10 +29,10 @@ if (typeof d3 === "undefined") {
       const fora = [...D.info.values()].filter(p => motivoIndisponivel(D, p.iso3))
         .map(p => p.pais).sort((a, b) => a.localeCompare(b, "pt-BR"));
       document.getElementById("resumoIndisponiveis").textContent =
-        `Dá para escolher ${D.info.size - fora.length} dos ${D.info.size} países. Por que ${fora.length} não podem`;
+        `Por que faltam dados para ${fora.length} dos ${D.info.size} países?`;
       document.getElementById("listaIndisponiveis").textContent =
-        `Estes países não têm nenhum valor de PIB por pessoa nos dados do Banco Mundial, então não aparecem ` +
-        `no gráfico de bolhas: ${fora.join(", ")}. Eles continuam no gráfico da COVID-19, no ranking e na tabela. ` +
+        `${fora.join(", ")} não têm dados de PIB per capita em nenhum ano da série. ` +
+        "Esses países ficam fora da escolha do mapa. Eles aparecem no gráfico da COVID-19, no ranking e na tabela. " +
         "No mapa, territórios sem código no Banco Mundial, como Taiwan e o Saara Ocidental, também ficam com hachura.";
       meuPais.aoMudar(() => escolha.atualizar());
       escolha.atualizar();

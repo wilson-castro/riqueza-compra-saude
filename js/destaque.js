@@ -23,7 +23,7 @@ const normalizar = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
 // é escolhido e fica com ela até sair da lista, mesmo que outros países entrem ou saiam.
 export function criarEscolhaPaises(alvo, D, { obter, mudar, rotulo = "Destacar país", maximo = 6, cor = null,
                                                substituir = false, indisponivel = () => null,
-                                               compacto = false }) {
+                                               compacto = false, paleta = PALETA_DESTAQUE }) {
   const vaga = new Map();
   function corDe(iso3) {
     const fixa = cor?.(iso3);
@@ -34,7 +34,7 @@ export function criarEscolhaPaises(alvo, D, { obter, mudar, rotulo = "Destacar p
       while (usadas.has(k)) k++;
       vaga.set(iso3, k);
     }
-    return PALETA_DESTAQUE[vaga.get(iso3) % PALETA_DESTAQUE.length];
+    return paleta[vaga.get(iso3) % paleta.length];
   }
   const id = alvo.id || "escolha" + Math.random().toString(36).slice(2);
   const paises = [...D.info.values()].sort((a, b) => a.pais.localeCompare(b.pais, "pt-BR"))

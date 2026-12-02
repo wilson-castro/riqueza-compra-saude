@@ -51,8 +51,13 @@
 <noscript><p class="aviso-sem-js">Os gráficos desta página precisam de JavaScript. Ative o JavaScript
   no navegador para ver a história e o painel.</p></noscript>
 
-<header class="abertura">
+<header class="cabecalho">
+  <small>Visualização de Dados, UFC 2026.2</small>
   <div class="seletor-tema" id="seletorTema"></div>
+</header>
+
+<main>
+<div class="abertura">
   <div class="abertura-texto">
     <h1>Riqueza compra saúde?</h1>
     <div class="abertura-pe">
@@ -64,27 +69,31 @@
         <li><strong>Explore os dados</strong><span>No fim, um painel permite escolher indicadores, anos e países para analisar o cenário que você quiser.</span></li>
       </ol>
     </div>
-    <section class="meu-pais" aria-labelledby="tMeuPais">
-      <h2 id="tMeuPais">Escolha um país para acompanhar</h2>
-      <p class="nota">Clique no mapa ou busque pelo nome. O país fica destacado em todos os gráficos. O mapa usa a projeção Equal Earth, que mantém a proporção entre as áreas dos países.</p>
-      <div id="escolhaMeuPais"></div>
-      <div class="legenda-estatica" id="legendaMeuPais"></div>
-      <svg id="mapaMeuPais" role="img" aria-label="Mapa do mundo para escolher o país. Use a busca acima para escolher pelo teclado."></svg>
-      <details class="indisponiveis">
-        <summary id="resumoIndisponiveis">Por que alguns países não podem ser escolhidos</summary>
-        <p id="listaIndisponiveis"></p>
-      </details>
-    </section>
+    <a class="botao-principal comecar" href="#escolherPais">
+      Começar
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
   </div>
+  <section class="meu-pais" id="escolherPais" aria-labelledby="tMeuPais" tabindex="-1">
+    <h2 id="tMeuPais">Escolha um país para acompanhar</h2>
+    <p class="nota">Clique no mapa ou busque pelo nome. O país fica destacado em todos os gráficos.</p>
+    <div id="escolhaMeuPais"></div>
+    <div class="legenda-estatica" id="legendaMeuPais"></div>
+    <svg id="mapaMeuPais" role="img" aria-label="Mapa do mundo para escolher o país. Use a busca acima para escolher pelo teclado."></svg>
+    <p class="nota nota-projecao">Projeção Equal Earth, que mantém a proporção entre as áreas dos países.</p>
+    <details class="indisponiveis">
+      <summary id="resumoIndisponiveis">Por que faltam dados para alguns países?</summary>
+      <p id="listaIndisponiveis"></p>
+    </details>
+  </section>
   <div class="convite">
     <span class="convite-roda" aria-hidden="true"><i></i></span>
     <p class="convite-texto"><strong>Role para seguir a linha do tempo.</strong> O gráfico muda a cada
       parte do texto.</p>
     <a class="botao-principal" href="#historia">Começar a história</a>
   </div>
-</header>
+</div>
 
-<main>
   <!-- Parte guiada. O gráfico fica preso na tela e muda conforme o texto avança. -->
   <section id="historia" class="historia" aria-label="História guiada">
     <div class="historia-grafico">
@@ -105,7 +114,6 @@
             aria-label="Ano do gráfico. Arraste para mudar o ano.">
           <span id="anoHistoria">1990</span>
         </div>
-        <figcaption>Cada bolha é um país, com área proporcional à população.</figcaption>
         <button id="abrirSobre" class="link-discreto" type="button" aria-haspopup="dialog">Sobre este gráfico</button>
         </div>
       </figure>
@@ -114,89 +122,104 @@
     <div class="historia-passos">
       <div class="trilho-historia" aria-hidden="true"><i id="trilhoCheio"></i></div>
       <article class="passo" data-passo="0">
-        <p class="marco">1990</p>
-        <h2>Como ler o gráfico</h2>
-        <p>Cada bolha é um país, e o tamanho dela mostra a população. O eixo horizontal é a renda por
-          pessoa, corrigida pela diferença de preços entre países. O eixo vertical é a expectativa de
-          vida ao nascer.</p>
-        <p>Em 1990, a maior parte dos <span class="ref" data-regiao="africa" tabindex="0">países africanos</span>, em vermelho, fica no canto de baixo à
-          esquerda. A expectativa de vida média na África Subsaariana era de 50 anos.</p>
+        <div class="passo-texto">
+          <p class="marco">1990</p>
+          <h2>Como ler o gráfico</h2>
+          <p>Cada bolha é um país, e o tamanho dela mostra a população. O eixo horizontal é o PIB per capita em paridade de poder de compra (PPC).
+            A PPC corrige a diferença de preços entre países. O PIB per capita está em dólares internacionais de 2021.
+            O eixo vertical é a expectativa de vida ao nascer.</p>
+          <p>Em 1990, a maior parte dos <span class="ref" data-regiao="africa" tabindex="0">países africanos</span>, em vermelho, fica no canto inferior esquerdo.
+            A expectativa de vida média na África Subsaariana, por exemplo, era de 50 anos.</p>
+        </div>
       </article>
 
       <article class="passo" data-passo="1">
-        <p class="marco">De 1990 a 2024</p>
-        <h2>De 1990 a 2024</h2>
-        <p>Com o passar dos anos, quase todas as bolhas sobem e andam para a direita. A expectativa de
-          vida no mundo foi de 65,1 para 73,5 anos, e a renda média por pessoa quase dobrou.</p>
-        <p>A África Subsaariana ganhou 12,6 anos de vida no período. Mesmo assim, continua sendo a
-          região com a menor expectativa de vida.</p>
+        <div class="passo-texto">
+          <p class="marco">De 1990 a 2024</p>
+          <h2>De 1990 a 2024</h2>
+          <p>Com o passar dos anos, quase todas as bolhas sobem e andam para a direita. A expectativa de
+            vida no mundo foi de 65,1 para 73,5 anos, e o PIB per capita quase dobrou.</p>
+          <p>A África Subsaariana ganhou 12,6 anos de vida no período. Mesmo assim, continua sendo a
+            região com a menor expectativa de vida.</p>
+        </div>
       </article>
 
       <article class="passo" data-passo="2">
-        <p class="marco">Caminho de 1990 a 2024</p>
-        <h2>China e Índia</h2>
-        <p>As duas maiores bolhas são a <span class="ref" data-iso3="CHN" tabindex="0">China</span> e a <span class="ref" data-iso3="IND" tabindex="0">Índia</span>, que juntas têm pouco mais de um terço da
-          população do mundo. A linha atrás de cada uma mostra o caminho que o país fez ano a ano.</p>
-        <p>A renda por pessoa da China ficou 13,6 vezes maior, e a expectativa de vida foi de 68,2 para
-          78,0 anos. Na Índia, a expectativa de vida foi de 58,6 para 72,0 anos.</p>
+        <div class="passo-texto">
+          <p class="marco">De 1990 a 2024</p>
+          <h2><span class="ref" data-iso3="CHN" tabindex="0">China</span> e <span class="ref" data-iso3="IND" tabindex="0">Índia</span></h2>
+          <p>As duas maiores bolhas representam esses países, que juntos têm pouco mais de um terço da população do mundo.
+            A linha atrás de cada uma mostra a relação entre o PIB per capita e a expectativa de vida ao longo dos anos.</p>
+          <p>Na <span class="ref" data-iso3="CHN" tabindex="0">China</span>, o PIB per capita ficou 13,6 vezes maior, e a expectativa de vida foi de 68,2 para 78,0 anos.
+            Na <span class="ref" data-iso3="IND" tabindex="0">Índia</span>, a expectativa de vida foi de 58,6 para 72,0 anos.</p>
+        </div>
       </article>
 
       <article class="passo" data-passo="3">
-        <p class="marco">2023</p>
-        <h2>Quem fica longe da linha</h2>
-        <p>A linha tracejada mostra a expectativa de vida esperada para cada nível de renda em 2023. A
-          correlação entre as duas medidas é de 0,86.</p>
-        <p>Agora a cor mostra a distância até essa linha.
-          Os países em azul-petróleo vivem mais do que a renda prevê, e os em laranja vivem menos.</p>
-        <p>A <span class="ref" data-iso3="NGA" tabindex="0">Nigéria</span> tem renda maior que a <span class="ref" data-iso3="ETH" tabindex="0">Etiópia</span> e vive menos. A expectativa de vida é de 54,5 anos
-          na Nigéria e de 67,3 anos na Etiópia. A Nigéria fica 15 anos abaixo do que a linha prevê
-          para a sua renda.</p>
+        <div class="passo-texto">
+          <p class="marco">2023</p>
+          <h2>Quem vive o que a renda prevê?</h2>
+          <p>A linha tracejada mostra a expectativa de vida esperada para cada nível de renda em 2023. A
+            correlação entre as duas medidas é de 0,86.</p>
+          <p>A cor da bolha mostra a distância do país até essa linha.
+            Os países em azul-petróleo vivem mais do que a renda prevê, e os em laranja vivem menos.</p>
+          <p>A <span class="ref" data-iso3="NGA" tabindex="0">Nigéria</span> tem renda maior que a <span class="ref" data-iso3="ETH" tabindex="0">Etiópia</span> e vive menos, 54,5 anos contra 67,3. Ela fica 15 anos abaixo do que a linha prevê para a sua renda.</p>
+        </div>
       </article>
 
       <article class="passo" data-passo="4">
-        <p class="marco">2023</p>
-        <h2>Uma fila pela distância até a linha</h2>
-        <p>Agora cada país sai do lugar e entra numa fila. A posição na fila é a distância até a linha
-          tracejada. À esquerda ficam os países que vivem menos do que a renda prevê, e à direita os
-          que vivem mais.</p>
-        <p>Dos 197 países com dados de renda e de expectativa de vida em 2023, 106 ficam acima da linha e 91 abaixo. A <span class="ref" data-iso3="NGA" tabindex="0">Nigéria</span> é
-          o mais distante, 15,3 anos abaixo. Do outro lado, as <span class="ref" data-iso3="SLB" tabindex="0">Ilhas Salomão</span> ficam 7,1 anos acima. O
-          <span class="ref" data-iso3="BRA" tabindex="0">Brasil</span> fica perto do meio, 1,4 ano acima.</p>
+        <div class="passo-texto">
+          <p class="marco">2023</p>
+          <h2>Quem vive mais e quem vive menos do que a renda prevê</h2>
+          <p>Agora os países saem do lugar e ficam lado a lado, ordenados pela distância até a linha tracejada.
+            À esquerda ficam os que vivem menos do que a renda prevê, e à direita os que vivem mais.</p>
+          <p>Dos 197 países no gráfico, 106 ficam acima da linha e 91 abaixo. A <span class="ref" data-iso3="NGA" tabindex="0">Nigéria</span> fica
+            mais longe da linha, 15,3 anos abaixo. Do outro lado, as <span class="ref" data-iso3="SLB" tabindex="0">Ilhas Salomão</span> ficam 7,1 anos acima. O
+            <span class="ref" data-iso3="BRA" tabindex="0">Brasil</span> fica perto do meio, 1,4 ano acima.</p>
+        </div>
       </article>
 
       <article class="passo" data-passo="5">
-        <p class="marco">De 1990 a 2024</p>
-        <h2>Fecundidade</h2>
-        <p>Aqui o eixo vertical passa a mostrar a fecundidade, que é o número médio de filhos por
-          mulher. No mundo, ela caiu de 3,3 em 1990 para 2,2 em 2024.</p>
-        <p>Em <span class="ref" data-iso3="BGD" tabindex="0">Bangladesh</span>, a queda foi de 4,5 para 2,1 filhos. A <span class="ref" data-iso3="KOR" tabindex="0">Coreia do Sul</span> chegou a 0,75, um dos valores
-          mais baixos do mundo. A <span class="ref" data-iso3="NGA" tabindex="0">Nigéria</span> ainda tem 4,4 filhos por mulher.</p>
+        <div class="passo-texto">
+          <p class="marco">De 1990 a 2024</p>
+          <h2>Fecundidade</h2>
+          <p>Aqui o eixo vertical passa a mostrar a fecundidade, que é o número médio de filhos por
+            mulher. No mundo, ela caiu de 3,3 em 1990 para 2,2 em 2024.</p>
+          <p>Em <span class="ref" data-iso3="BGD" tabindex="0">Bangladesh</span>, a queda foi de 4,5 para 2,1 filhos. A <span class="ref" data-iso3="KOR" tabindex="0">Coreia do Sul</span> chegou a 0,75, um dos valores
+            mais baixos do mundo. A <span class="ref" data-iso3="NGA" tabindex="0">Nigéria</span> ainda tem 4,4 filhos por mulher.</p>
+        </div>
       </article>
 
       <article class="passo" data-passo="6">
-        <p class="marco">2024</p>
-        <h2>População idosa</h2>
-        <p>Com menos nascimentos e vidas mais longas, aumenta a parcela da população com 65 anos ou mais.
-          No mundo, ela foi de 6,1% para 10,2% entre 1990 e 2024.</p>
-        <p>No <span class="ref" data-iso3="JPN" tabindex="0">Japão</span>, essa parcela chegou a 29,8% em 2024. Na <span class="ref" data-iso3="CHN" tabindex="0">China</span>, foi de 5,4% para 14,7% no mesmo período.</p>
+        <div class="passo-texto">
+          <p class="marco">2024</p>
+          <h2>População idosa</h2>
+          <p>Com menos nascimentos e vidas mais longas, cresce a parcela da população com 65 anos ou mais.
+            Em 2024, ela era de 10,2% no mundo.</p>
+          <p>No <span class="ref" data-iso3="JPN" tabindex="0">Japão</span>, essa parcela chegou a 29,8%. Na <span class="ref" data-iso3="CHN" tabindex="0">China</span>, era de 14,7%.</p>
+        </div>
       </article>
 
       <article class="passo" data-passo="7">
-        <p class="marco">2023</p>
-        <h2>Mulheres e homens</h2>
-        <p>O eixo vertical mostra quantos anos as mulheres vivem a mais que os homens. Essa diferença
-          quase não acompanha a renda, e a correlação fica perto de zero.</p>
-        <p>A diferença é de 13,3 anos na <span class="ref" data-iso3="UKR" tabindex="0">Ucrânia</span>, de 6,2 anos no <span class="ref" data-iso3="BRA" tabindex="0">Brasil</span> e de 0,4 ano no <span class="ref" data-iso3="TGO" tabindex="0">Togo</span>. Países
-          com renda parecida aparecem em alturas bem diferentes.</p>
+        <div class="passo-texto">
+          <p class="marco">2023</p>
+          <h2>Mulheres e homens</h2>
+          <p>O eixo vertical mostra quantos anos as mulheres vivem a mais que os homens. Essa diferença
+            quase não acompanha a renda, e a correlação fica perto de zero.</p>
+          <p>A diferença é de 13,3 anos na <span class="ref" data-iso3="UKR" tabindex="0">Ucrânia</span>, de 6,2 anos no <span class="ref" data-iso3="BRA" tabindex="0">Brasil</span> e de 0,4 ano no <span class="ref" data-iso3="TGO" tabindex="0">Togo</span>. Países
+            com renda parecida aparecem em alturas bem diferentes.</p>
+        </div>
       </article>
 
       <article class="passo" data-passo="8">
-        <p class="marco">2023</p>
-        <h2>Gravidez na adolescência</h2>
-        <p>Este indicador conta os nascimentos por mil mulheres de 15 a 19 anos. Entre os indicadores
-          ligados a gênero, é o único que cai de forma clara quando a renda cresce.</p>
-        <p>O <span class="ref" data-iso3="NER" tabindex="0">Níger</span> tem 145 nascimentos por mil, e a <span class="ref" data-iso3="KOR" tabindex="0">Coreia do Sul</span> tem menos de 1. O <span class="ref" data-iso3="BRA" tabindex="0">Brasil</span> tem 42,7,
-          quase o dobro do grupo de países de renda média-alta, que tem 24,1.</p>
+        <div class="passo-texto">
+          <p class="marco">2023</p>
+          <h2>Gravidez na adolescência</h2>
+          <p>Este indicador conta os nascimentos por mil mulheres de 15 a 19 anos. Entre os indicadores
+            ligados a gênero, é o único que cai de forma clara quando a renda cresce.</p>
+          <p>O <span class="ref" data-iso3="NER" tabindex="0">Níger</span> tem 145 nascimentos por mil, e a <span class="ref" data-iso3="KOR" tabindex="0">Coreia do Sul</span> tem menos de 1. O <span class="ref" data-iso3="BRA" tabindex="0">Brasil</span> tem 42,7,
+            quase o dobro do grupo de países de renda média-alta, que tem 24,1.</p>
+        </div>
       </article>
     </div>
   </section>
@@ -207,26 +230,24 @@
       <p>Entre 2019 e 2021, a expectativa de vida caiu em 182 dos 217 países. A queda foi de 1,7 ano
         no mundo, de 2,8 anos no Brasil e de 3,5 anos na Índia.</p>
       <p>Em 2023, 186 países já tinham recuperado a expectativa de vida de 2019 ou superado esse valor.</p>
-      <p>Cada linha é um país, na cor da sua região. O Brasil começa destacado. Digite o nome de
-        outros países para destacá-los também, ou clique numa linha. Um novo clique tira o destaque. Os botões de região deixam só os países daquela região em evidência, e um novo clique mostra todas de novo.</p>
+      <p>Cada linha é um país, e a cor mostra a sua região. Clique numa linha ou digite o nome de um país para destacá-lo.
+        Um novo clique na linha tira o destaque. Os botões de região deixam só aquela região em evidência,
+        e um novo clique mostra todas de novo. O Brasil começa destacado.</p>
     </div>
     <figure class="figura">
       <div class="controles-grafico">
         <div class="legenda" id="legendaCovid"></div>
         <div id="escolhaCovid"></div>
       </div>
-      <svg id="svgCovid" role="img" aria-label="Expectativa de vida de cada país de 2010 a 2024, com Brasil, Índia e mundo em destaque."></svg>
-      <figcaption>Expectativa de vida ao nascer, em anos. A faixa marca 2020 e 2021. O eixo começa em
-        45 anos, e algumas quedas abaixo disso ficam cortadas, como as da República Centro-Africana,
-        do Sudão do Sul e da Somália. Ao destacar um desses países, o eixo desce para mostrar a linha
-        inteira.</figcaption>
+      <svg id="svgCovid" role="img" aria-label="Expectativa de vida de cada país de 2010 a 2024, com Brasil e mundo em destaque."></svg>
+      <figcaption>O eixo vertical não começa em zero.</figcaption>
     </figure>
   </section>
 
   <section class="capitulo" aria-labelledby="tBrasil">
     <div class="texto">
       <h2 id="tBrasil">O Brasil comparado com outros países</h2>
-      <p>Cada linha é um indicador em 2023, e cada ponto é um país. O Brasil é o ponto grande em <span id="corBrasil">azul</span>. Os pontos cinza-escuros são os países do grupo escolhido, e o traço vertical marca
+      <p>Cada linha é um indicador em 2023, e cada ponto é um país. O Brasil é o ponto grande em azul. Os pontos cinza-escuros são os países do grupo escolhido, e o traço vertical marca
         a mediana desse grupo.</p>
       <p>Digite o nome de outros países para compará-los com o Brasil. À direita estão o valor de
         cada país destacado e a posição dele, contada do maior valor para o menor.</p>
@@ -240,7 +261,7 @@
       <div id="escolhaBrasil"></div>
       <div class="legenda-estatica" id="legendaBrasil"></div>
       <svg id="svgBrasil" role="img" aria-label="Posição do Brasil em cada indicador, comparado aos outros países em 2023."></svg>
-      <figcaption>PIB por pessoa e mortalidade infantil em escala log. A posição conta só os países com dado em 2023.</figcaption>
+      <figcaption>PIB per capita e mortalidade infantil em escala log. A posição conta só os países com dado em 2023.</figcaption>
     </figure>
   </section>
 
@@ -282,7 +303,7 @@
         <select id="selCor">
           <option value="regiao">Região</option>
           <option value="renda">Grupo de renda</option>
-          <option value="residuo">Distância até a curva (só com PIB no eixo horizontal)</option>
+          <option value="residuo">Distância até a linha de tendência (só com PIB no eixo horizontal)</option>
           <optgroup label="Indicador" id="corIndicadores"></optgroup>
         </select>
         <label for="selTam">Tamanho</label>
@@ -363,9 +384,10 @@
         <h3 id="tituloMapa"></h3>
         <p class="sobre-eixo ligacao-visao"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 8H7a4 4 0 0 0 0 8h3m4-8h3a4 4 0 0 1 0 8h-3M8 12h8"/></svg>Usa o eixo vertical</p>
         <p class="nota" id="notaMapa">Cada país tem a cor do seu valor no indicador do eixo vertical. A hachura
-          quer dizer sem dado naquele ano. Clique num país para acompanhá-lo. O mapa usa a projeção Equal Earth, que mantém a proporção entre as áreas dos países.</p>
+          quer dizer sem dado naquele ano. Clique num país para acompanhá-lo.</p>
         <div class="legenda-estatica" id="legendaMapa"></div>
         <svg id="svgMapa" role="img" aria-labelledby="tituloMapa"></svg>
+        <p class="nota nota-projecao">Projeção Equal Earth, que mantém a proporção entre as áreas dos países.</p>
         <div id="tocadorMapa"></div>
       </div>
       <div class="visao visao-larga">
@@ -401,7 +423,7 @@
     <div>
       <h2>Dados</h2>
       <p>World Development Indicators, do Banco Mundial, versão de 08/10/2026. São 217 países e 14
-        indicadores, de 1990 a 2024. O PIB por pessoa está em dólares internacionais de 2021, que
+        indicadores, de 1990 a 2024. O PIB per capita está em dólares internacionais de 2021, que
         corrigem a diferença de preços entre países.</p>
       <p>Quando um país não tem o dado de um ano, ele não aparece no gráfico naquele ano. Os valores
         que faltam não são estimados. A participação das mulheres na força de trabalho é uma estimativa de modelo da

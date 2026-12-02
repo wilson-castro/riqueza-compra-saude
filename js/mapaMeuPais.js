@@ -16,7 +16,7 @@ export function criarMapaMeuPais(D, svgNo, legendaNo) {
   const escala = d3.scaleLinear().domain(ext).range([0, 1]);
   legendaNo.innerHTML = `<span class="escala-residuo"><span>Expectativa de vida em ${ANO_MAPA}: ${fmt(ext[0])}</span>` +
     `<i style="background: linear-gradient(90deg, ${RAMPA(0)}, ${RAMPA(1)})"></i><span>${fmt(ext[1])} anos</span></span>` +
-    `<span class="item"><i class="bola sem-dado-mapa"></i>Não pode ser escolhido</span>`;
+    `<span class="item"><i class="bola sem-dado-mapa"></i>Dados não disponíveis</span>`;
 
   const defs = svg.append("defs");
   const hachura = defs.append("pattern").attr("id", "hachuraMeuPais").attr("width", 5).attr("height", 5)

@@ -2,7 +2,7 @@
 // passo do texto diz qual estado o gráfico deve mostrar. Depois vêm o gráfico da COVID-19 e o
 // retrato do Brasil.
 
-import { HALO, ANO_MIN, ANO_MAX, REGIOES, REGIOES4, RENDA, CINZA, TINTA, TINTA_2, CURTO, pt, fmt, tip,
+import { HALO, ANO_MIN, ANO_MAX, REGIOES, REGIOES4, RENDA, TINTA, TINTA_2, CURTO, fmt, tip,
          reduzMovimento } from "./base.js";
 import { criarBolhas, modoCor, legendaResiduo } from "./bolhas.js";
 import { criarEscolhaPaises, PALETA_DESTAQUE } from "./destaque.js";
@@ -10,22 +10,20 @@ import { meuPais, COR_MEU_PAIS } from "./meupais.js";
 
 // Estado do gráfico em cada passo. O índice segue a ordem dos elementos .passo no HTML.
 // As notas repetem dentro do gráfico um fato que já está no texto do passo.
-// Nos dois passos sobre quem fica longe da linha, a cor mostra a distância até a curva da
-// expectativa de vida, que é a pergunta do site. Nos outros passos, a cor é a da região. Com outros
-// indicadores, ficar acima da curva pode ser ruim, como na gravidez na adolescência, e a escala de
-// cor daria a ideia errada.
+// Dois passos usam a cor para mostrar a distância até a linha de tendência da expectativa de vida.
+// Os demais usam a cor da região.
 const PASSOS = [
   { x: "pib_pc_ppp", y: "expectativa_vida", t: 1990, sel: [] },
   { x: "pib_pc_ppp", y: "expectativa_vida", t: 2024, de: 1990, sel: [] },
   { x: "pib_pc_ppp", y: "expectativa_vida", t: 2024, de: 1990, sel: ["CHN", "IND"],
-    notas: [{ iso3: "CHN", texto: "China: renda 13,6 vezes maior", lado: "direita" }, { iso3: "IND", texto: "Índia: de 58,6 para 72,0 anos", lado: "esquerda" }] },
-  { x: "pib_pc_ppp", y: "expectativa_vida", t: 2023, sel: ["NGA", "ETH"], cor: "residuo", r: true,
-    notas: [{ iso3: "NGA", texto: "15 anos abaixo da linha" }, { iso3: "ETH", texto: "Renda menor, vida mais longa" }] },
+    notas: [{ iso3: "CHN", texto: "PIB per capita 13,6 vezes maior", lado: "direita" }, { iso3: "IND", texto: "De 58,6 para 72,0 anos", lado: "esquerda" }] },
+  { x: "pib_pc_ppp", y: "expectativa_vida", t: 2023, sel: ["NGA", "ETH"], cor: "residuo",
+    notas: [{ iso3: "NGA", texto: "15 anos abaixo da linha" }, { iso3: "ETH", texto: "Renda menor, expectativa de vida maior" }] },
   { x: "pib_pc_ppp", y: "expectativa_vida", t: 2023, sel: ["NGA", "SLB", "BRA"], cor: "residuo", layout: "fila",
     notas: [{ iso3: "NGA", texto: "15,3 anos abaixo" }, { iso3: "SLB", texto: "7,1 anos acima" }] },
   { x: "pib_pc_ppp", y: "fecundidade", t: 2024, de: 1990, sel: ["KOR", "NGA", "BGD"],
     notas: [{ iso3: "KOR", texto: "0,75 filho por mulher" }, { iso3: "BGD", texto: "De 4,5 para 2,1 filhos" }] },
-  { x: "pib_pc_ppp", y: "populacao_65_mais", t: 2024, sel: ["JPN", "CHN"], foco: null,
+  { x: "pib_pc_ppp", y: "populacao_65_mais", t: 2024, sel: ["JPN", "CHN"], rastro: false,
     notas: [{ iso3: "JPN", texto: "29,8% com 65 anos ou mais" }] },
   { x: "pib_pc_ppp", y: "diferenca_vida_genero", t: 2023, sel: ["UKR", "TGO", "BRA"], r: true,
     notas: [{ iso3: "UKR", texto: "Mulheres vivem 13,3 anos a mais" }, { iso3: "TGO", texto: "0,4 ano" }] },
@@ -65,7 +63,7 @@ export function iniciarHistoria(D) {
       - numero(estiloCartao.paddingTop) - numero(estiloCartao.paddingBottom)
       - ocupado - outros.length * numero(estiloCartao.rowGap);
   }
-  const grafico = criarBolhas(svgNo, D, { alturaMax: 560, alturaLivre });
+  const grafico = criarBolhas(svgNo, D, { alturaMax: Infinity, proporcaoLarga: 1 / 1.8, alturaLivre });
   let quadro = null, passoAtual = -1, esperaAnimar = null;
 
   let redesenho = null;
@@ -158,10 +156,11 @@ export function iniciarHistoria(D) {
     passoAtual = i;
     const p = PASSOS[i];
     cancelAnimationFrame(quadro);
+    clearTimeout(esperaAnimar);
     const mudaEixo = p.x !== estado.x || p.y !== estado.y;
     Object.assign(estado, { x: p.x, y: p.y, selecionados: new Set(p.sel), foco: p.foco ?? null,
                             curva: !!p.curva, mostrarR: !!p.r, cor: p.cor ?? "regiao",
-                            layout: p.layout ?? "dispersao", notas: p.notas ?? [] });
+                            layout: p.layout ?? "dispersao", rastro: p.rastro ?? true, notas: p.notas ?? [] });
     repetir.hidden = p.de == null;
     if (p.de != null && (mudaEixo || estado.t < p.t)) estado.notas = [];
     // Com os mesmos eixos, o tempo segue de onde está, sem voltar ao começo. Assim, passar de
@@ -171,7 +170,7 @@ export function iniciarHistoria(D) {
       else { estado.t = p.de != null ? Math.max(estado.t, p.t) : p.t; mostrar(reduzMovimento() ? 0 : 600); }
     } else {
       estado.t = p.de ?? p.t;
-      mostrar(reduzMovimento() ? 0 : 1400);
+      mostrar(reduzMovimento() || p.rastro === false ? 0 : 1400);
       if (p.de != null) esperaAnimar = setTimeout(() => passoAtual === i && animar(p.de, p.t), reduzMovimento() ? 0 : 1500);
     }
   }
@@ -209,28 +208,39 @@ export function iniciarHistoria(D) {
       else { estado.foco = PASSOS[passoAtual]?.foco ?? null; mostrar(); }
     };
     r.addEventListener("mouseenter", entrar);
-    r.addEventListener("focus", entrar);
+    r.addEventListener("focus", () => {
+      ativarPasso(r.closest(".passo"));
+      entrar();
+    });
     r.addEventListener("mouseleave", sair);
     r.addEventListener("blur", sair);
   }
 
   // O passo ativo é o que cruza a faixa do meio da tela.
   const passos = [...document.querySelectorAll("#historia .passo")];
-  const obs = new IntersectionObserver(entradas => {
-    for (const e of entradas) {
-      if (!e.isIntersecting) continue;
-      const n = +e.target.dataset.passo;
-      passos.forEach(p => {
-        p.classList.toggle("ativo", p === e.target);
-        p.classList.toggle("passado", +p.dataset.passo < n);
-      });
-      irParaPasso(+e.target.dataset.passo);
-    }
-  }, {
-    // No celular o gráfico ocupa o alto da tela, então o passo ativo é o que chega à parte de baixo.
-    rootMargin: matchMedia("(max-width: 820px)").matches ? "-75% 0px -15% 0px" : "-45% 0px -45% 0px",
-  });
-  passos.forEach(p => obs.observe(p));
+  function ativarPasso(passo) {
+    const n = +passo.dataset.passo;
+    passos.forEach(p => {
+      p.classList.toggle("ativo", p === passo);
+      p.classList.toggle("passado", +p.dataset.passo < n);
+    });
+    irParaPasso(n);
+  }
+  let observadorPassos;
+  function observarPassos() {
+    observadorPassos?.disconnect();
+    const celular = matchMedia("(max-width: 820px)").matches;
+    const topo = Math.round(innerHeight * (celular ? 0.75 : 0.45));
+    const base = Math.round(innerHeight * (celular ? 0.15 : 0.45));
+    observadorPassos = new IntersectionObserver(entradas => {
+      for (const e of entradas) {
+        if (e.isIntersecting) ativarPasso(e.target);
+      }
+    }, { rootMargin: `-${topo}px 0px -${base}px 0px` });
+    passos.forEach(p => observadorPassos.observe(p));
+  }
+  observarPassos();
+  addEventListener("resize", observarPassos);
 
   // A parte colorida da linha do tempo vai até a altura do meio da tela.
   const trilho = document.querySelector(".trilho-historia");
@@ -264,17 +274,27 @@ function covid(D) {
   const c = "expectativa_vida", A0 = 2010;
   let destacados = ["BRA"];
   let foco = null;
+  let meuOculto = false;
   const serieDe = iso3 => {
     const fonte = D.linhaDe.has(iso3) ? [...D.linhaDe.get(iso3).values()] : D.agregadoDe.get(iso3);
     return fonte.filter(d => d.ano >= A0 && d[c] != null).sort((a, b) => a.ano - b.ano);
   };
-  const todas = [...D.linhaDe.keys()].map(iso3 => ({ iso3, regiao: D.info.get(iso3).regiao4, pts: serieDe(iso3) }));
+  const todas = [...D.linhaDe.keys()].map(iso3 => ({ iso3, pts: serieDe(iso3) }));
+  const min = d3.min(todas, s => d3.min(s.pts, d => d[c]));
+  const max = d3.max(todas, s => d3.max(s.pts, d => d[c]));
+  const dominioY = [Math.ceil(min / 5) * 5 - 5, Math.floor(max / 5) * 5 + 5];
+  const marcasY = d3.range(dominioY[0], dominioY[1] + 1, 10);
   const escolha = criarEscolhaPaises(document.getElementById("escolhaCovid"), D, {
-    obter: () => destacados, mudar: lista => { destacados = lista; desenhar(); },
+    obter: () => destacados,
+    mudar: lista => {
+      if (destacados.includes(meuPais.obter()) && !lista.includes(meuPais.obter())) meuOculto = true;
+      destacados = lista;
+      desenhar();
+    },
     cor: iso3 => iso3 === meuPais.obter() ? COR_MEU_PAIS : null,
   });
   const corDe = iso3 => iso3 === meuPais.obter() ? COR_MEU_PAIS : escolha.cor(iso3);
-  meuPais.aoMudar(() => desenhar());
+  meuPais.aoMudar(() => { meuOculto = false; desenhar(); });
 
   function controles() {
     const itens = [[null, "Todas as regiões", null], ...Object.entries(REGIOES4).map(([k, v]) => [k, v.nome, v.cor])];
@@ -289,18 +309,21 @@ function covid(D) {
 
   function desenhar() {
     controles();
-    const W = svg.node().clientWidth, H = Math.max(340, Math.min(520, W * 0.6));
-    const m = { t: 16, r: W < 560 ? 76 : 110, b: 30, l: 40 };
-    svg.attr("height", H).selectAll("*").remove();
-    const x = d3.scaleLinear().domain([A0, ANO_MAX]).range([m.l, W - m.r]);
-    // O eixo começa em 45 anos e as poucas quedas abaixo disso ficam cortadas. Se um país
-    // destacado cai abaixo de 45, o eixo desce até ele, para a linha destacada aparecer inteira.
     const meu = meuPais.obter();
-    // O país do leitor entra como mais uma linha destacada, sem ocupar uma vaga da lista.
-    const comMeu = meu && !destacados.includes(meu) ? [...destacados, meu] : destacados;
-    const minDestaque = d3.min(comMeu, iso3 => d3.min(serieDe(iso3), d => d[c])) ?? 45;
-    const y = d3.scaleLinear().domain([Math.min(45, Math.floor(minDestaque / 5) * 5),
-      d3.max(todas, s => d3.max(s.pts, d => d[c]))]).nice().range([H - m.b, m.t]);
+    const comMeu = meu && !meuOculto && !destacados.includes(meu) ? [...destacados, meu] : destacados;
+    const visivel = iso3 => !foco || D.info.get(iso3).regiao4 === foco;
+    const series = comMeu.filter(visivel).map(iso3 => ({
+      iso3, nome: D.info.get(iso3).pais, cor: corDe(iso3), largura: iso3 === meu ? 3 : 2.6,
+    }));
+    series.push({ iso3: "WLD", nome: "Mundo", cor: TINTA, largura: 2, traco: "6 4" });
+    const W = svg.node().clientWidth;
+    const m = { t: 16, r: W < 560 ? Math.min(124, W * 0.34) : 216, b: 30, l: 40 };
+    const espacoRotulo = 18;
+    const H = Math.max(340, Math.min(520, W * 0.6), m.t + m.b + series.length * espacoRotulo);
+    const fimX = W - m.r;
+    svg.attr("height", H).selectAll("*").remove();
+    const x = d3.scaleLinear().domain([A0, ANO_MAX]).range([m.l, fimX]);
+    const y = d3.scaleLinear().domain(dominioY).range([H - m.b, m.t]);
     svg.append("defs").append("clipPath").attr("id", "corteCovid").append("rect")
       .attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b);
     svg.append("rect").attr("class", "faixa-covid").attr("x", x(2019.5)).attr("width", x(2021.5) - x(2019.5))
@@ -308,24 +331,21 @@ function covid(D) {
     svg.append("text").attr("class", "nota-grafico").attr("x", x(2020.5)).attr("y", m.t + 14)
       .attr("text-anchor", "middle").text("2020 e 2021");
     svg.append("g").attr("class", "grade").attr("transform", `translate(${W - m.r},0)`)
-      .call(d3.axisLeft(y).ticks(6).tickSize(W - m.l - m.r).tickFormat(""));
+      .call(d3.axisLeft(y).tickValues(marcasY).tickSize(W - m.l - m.r).tickFormat(""));
     svg.append("g").attr("class", "eixo").attr("transform", `translate(0,${H - m.b})`)
       .call(d3.axisBottom(x).ticks(W < 560 ? 4 : 8).tickFormat(d3.format("d")).tickSize(0).tickPadding(8))
       .select(".domain").remove();
     svg.append("g").attr("class", "eixo").attr("transform", `translate(${m.l},0)`)
-      .call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(8)).select(".domain").remove();
+      .call(d3.axisLeft(y).tickValues(marcasY).tickSize(0).tickPadding(8)).select(".domain").remove();
     const linha = d3.line().x(d => x(d.ano)).y(d => y(d[c]));
-    const visivel = s => !foco || s.regiao === foco;
     // As linhas da região em foco ficam por cima e mais fortes. As outras quase somem.
     svg.append("g").attr("clip-path", "url(#corteCovid)").selectAll("path")
-      .data(todas.slice().sort((a, b) => d3.ascending(visivel(a), visivel(b)))).join("path")
+      .data(todas.slice().sort((a, b) => d3.ascending(visivel(a.iso3), visivel(b.iso3)))).join("path")
       .attr("class", "linha-pais").attr("d", d => linha(d.pts))
-      .attr("stroke", d => REGIOES4[d.regiao]?.cor ?? TINTA_2)
-      .attr("stroke-opacity", d => !visivel(d) ? 0.05 : foco ? 0.6 : 0.2)
-      .attr("stroke-width", d => foco && visivel(d) ? 1.4 : 1);
+      .attr("stroke", d => REGIOES4[D.info.get(d.iso3).regiao4]?.cor ?? TINTA_2)
+      .attr("stroke-opacity", d => !visivel(d.iso3) ? 0.05 : foco ? 0.6 : 0.2)
+      .attr("stroke-width", d => foco && visivel(d.iso3) ? 1.4 : 1);
 
-    const series = comMeu.map(iso3 => ({ iso3, nome: D.info.get(iso3).pais, cor: corDe(iso3), largura: iso3 === meu ? 3 : 2.6 }));
-    series.push({ iso3: "WLD", nome: "Mundo", cor: TINTA, largura: 2, traco: "6 4" });
     // Tudo o que é linha fica dentro do recorte da área do gráfico, inclusive o destaque do mouse.
     const frente = svg.append("g").attr("clip-path", "url(#corteCovid)");
     const rotulos = svg.append("g");
@@ -336,55 +356,84 @@ function covid(D) {
       frente.append("path").attr("d", linha(serieDe(sr.iso3))).attr("fill", "none").attr("stroke", sr.cor)
         .attr("stroke-width", sr.largura).attr("stroke-dasharray", sr.traco ?? null).attr("stroke-linejoin", "round");
     }
-    // Rótulos na ponta direita, em tinta neutra, com um traço da cor da série ao lado.
-    const pontas = series.map(sr => ({ sr, p: serieDe(sr.iso3).at(-1) })).filter(o => o.p)
-      .map(o => ({ s: o.sr, y: y(o.p[c]) })).sort((a, b) => a.y - b.y);
-    for (let k = 1; k < pontas.length; k++) pontas[k].y = Math.max(pontas[k].y, pontas[k - 1].y + 16);
+    // Separa os rótulos e mantém todos dentro da altura disponível.
+    const pontas = series.map(s => ({ s, ponto: serieDe(s.iso3).at(-1) })).filter(p => p.ponto)
+      .map(({ s, ponto }) => ({ s, x: x(ponto.ano), y: y(ponto[c]), rotuloY: y(ponto[c]) }))
+      .sort((a, b) => a.y - b.y);
+    let limite = m.t;
     for (const p of pontas) {
-      rotulos.append("line").attr("x1", W - m.r + 6).attr("x2", W - m.r + 18).attr("y1", p.y).attr("y2", p.y)
+      p.rotuloY = Math.max(p.rotuloY, limite);
+      limite = p.rotuloY + espacoRotulo;
+    }
+    limite = H - m.b;
+    for (const p of pontas.slice().reverse()) {
+      p.rotuloY = Math.min(p.rotuloY, limite);
+      limite = p.rotuloY - espacoRotulo;
+    }
+    for (const p of pontas) {
+      if (p.y !== p.rotuloY || p.x !== fimX) {
+        rotulos.append("line").attr("x1", p.x).attr("x2", fimX + 8)
+          .attr("y1", p.y).attr("y2", p.rotuloY).attr("stroke", p.s.cor).attr("stroke-width", 1);
+      }
+      rotulos.append("line").attr("x1", fimX + 8).attr("x2", fimX + 18).attr("y1", p.rotuloY).attr("y2", p.rotuloY)
         .attr("stroke", p.s.cor).attr("stroke-width", 2.4).attr("stroke-dasharray", p.s.traco ?? null);
-      // Nomes longos, como República Centro-Africana, são encurtados para caber na margem.
-      const curto = p.s.nome.length > 14 ? p.s.nome.slice(0, 13) + "." : p.s.nome;
-      rotulos.append("text").attr("class", "rotulo-serie").attr("x", W - m.r + 22).attr("y", p.y).attr("dy", "0.35em")
-        .text(curto).append("title").text(p.s.nome);
+      const texto = rotulos.append("text").attr("class", "rotulo-serie")
+        .attr("x", fimX + 22).attr("y", p.rotuloY).attr("dy", "0.35em").text(p.s.nome);
+      let curto = p.s.nome;
+      while (curto.length > 1 && texto.node().getComputedTextLength() > m.r - 26) {
+        curto = curto.slice(0, -1);
+        texto.text(curto + "…");
+      }
+      texto.append("title").text(p.s.nome);
     }
     const sobre = svg.append("path").attr("fill", "none").attr("stroke", TINTA).attr("stroke-width", 2)
       .attr("clip-path", "url(#corteCovid)");
     const rotSobre = svg.append("text").attr("class", "rotulo-pais");
     const guia = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", TINTA_2).attr("opacity", 0);
-    // Passar o mouse destaca a linha do país mais próximo e mostra os valores daquele ano.
-    // Clicar nela coloca o país na lista de destaques.
-    let melhor = null;
-    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b)
+    // Busca a linha mais próxima do ponteiro e o valor no ano mais próximo.
+    function linhaMaisProxima(ev) {
+      const [px, py] = d3.pointer(ev);
+      const tempo = x.invert(px);
+      const ano = Math.round(tempo);
+      let melhor = null, dist = Infinity;
+      for (const sr of todas) {
+        if (!visivel(sr.iso3)) continue;
+        const direita = d3.bisector(p => p.ano).left(sr.pts, tempo);
+        const antes = sr.pts[direita - 1], depois = sr.pts[direita];
+        const d = sr.pts.find(p => p.ano === ano);
+        if (!d) continue;
+        const valor = antes && depois ? antes[c] + (depois[c] - antes[c]) * (tempo - antes.ano) / (depois.ano - antes.ano) : d[c];
+        const distancia = Math.abs(y(valor) - py);
+        if (distancia < dist || (distancia === dist && comMeu.includes(sr.iso3))) {
+          dist = distancia;
+          melhor = { s: sr, d };
+        }
+      }
+      return { ano, melhor };
+    }
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", fimX - m.l).attr("height", H - m.t - m.b)
       .attr("fill", "transparent").style("cursor", "pointer")
       .on("mousemove", ev => {
-        const [px, py] = d3.pointer(ev);
-        const ano = Math.round(x.invert(px));
-        let dist = Infinity;
-        melhor = null;
-        for (const sr of todas) {
-          if (!visivel(sr)) continue;
-          const d = sr.pts.find(p => p.ano === ano);
-          if (d && Math.abs(y(d[c]) - py) < dist) { dist = Math.abs(y(d[c]) - py); melhor = { s: sr, d }; }
-        }
+        const { ano, melhor } = linhaMaisProxima(ev);
         guia.attr("x1", x(ano)).attr("x2", x(ano)).attr("opacity", 0.5);
         if (!melhor) return;
         sobre.attr("d", linha(melhor.s.pts));
         const nome = D.info.get(melhor.s.iso3).pais;
-        // O nome fica dentro da área do gráfico, mesmo quando o ponto está cortado embaixo.
         const yRot = Math.max(m.t + 12, Math.min(H - m.b - 6, y(melhor.d[c]) - 8));
-        rotSobre.attr("x", Math.min(x(ano) + 6, W - m.r - 150)).attr("y", yRot).text(nome);
+        rotSobre.attr("x", Math.max(m.l, Math.min(x(ano) + 6, fimX - 150))).attr("y", yRot).text(nome);
         const v = iso3 => serieDe(iso3).find(p => p.ano === ano)?.[c];
         tip.mostrar(ev, `<b>${ano}</b><dl><dt>${nome}</dt><dd>${fmt(melhor.d[c])} anos</dd>` +
           series.map(sr => `<dt>${sr.nome}</dt><dd>${fmt(v(sr.iso3))} anos</dd>`).join("") +
-          `</dl><i>Clique para ${destacados.includes(melhor.s.iso3) ? "tirar o destaque" : "destacar este país"}</i>`);
+          `</dl><i>Clique para ${comMeu.includes(melhor.s.iso3) ? "tirar o destaque" : "destacar este país"}</i>`);
       })
       // Clicar numa linha destacada tira o destaque, para o clique poder ser desfeito.
-      .on("click", () => {
-        if (melhor) {
-          const iso3 = melhor.s.iso3;
-          destacados = destacados.includes(iso3) ? destacados.filter(i => i !== iso3) : [...destacados, iso3];
-        }
+      .on("click", ev => {
+        const { melhor } = linhaMaisProxima(ev);
+        if (!melhor) return;
+        const iso3 = melhor.s.iso3;
+        const tirar = comMeu.includes(iso3);
+        if (iso3 === meu) meuOculto = tirar;
+        destacados = tirar ? destacados.filter(i => i !== iso3) : [...destacados, iso3];
         tip.esconder();
         desenhar();
       })
@@ -399,6 +448,7 @@ function covid(D) {
 function brasil(D) {
   const svg = d3.select("#svgBrasil");
   const ANO = 2023;
+  const corBrasil = PALETA_DESTAQUE[0];
   const GRUPOS = {
     renda: { nome: RENDA.UMC.nome.toLowerCase(), filtro: d => d.renda === "UMC" },
     regiao: { nome: REGIOES.LCN.nome, filtro: d => d.regiao === "LCN" },
@@ -410,7 +460,8 @@ function brasil(D) {
   }));
   const escolha = criarEscolhaPaises(document.getElementById("escolhaBrasil"), D, {
     obter: () => destacados, mudar: lista => { destacados = lista; desenhar(); }, maximo: 5,
-    rotulo: "Comparar outros países", cor: iso3 => iso3 === meuPais.obter() ? COR_MEU_PAIS : null,
+    rotulo: "Comparar outros países", paleta: PALETA_DESTAQUE.slice(1),
+    cor: iso3 => iso3 === "BRA" ? corBrasil : iso3 === meuPais.obter() ? COR_MEU_PAIS : null,
   });
   meuPais.aoMudar(() => desenhar());
   const dica = (ev, d, c) => tip.mostrar(ev, `<b>${d.pais}</b><span class="tip-sub">${CURTO[c]}, ${ANO}</span>` +
@@ -421,11 +472,7 @@ function brasil(D) {
     // O país do leitor entra como mais uma coluna de comparação, se ainda não estiver na lista.
     const meu = meuPais.obter();
     const lista = meu && !destacados.includes(meu) ? [...destacados, meu] : destacados;
-    const corDe = iso3 => iso3 === meu ? COR_MEU_PAIS : escolha.cor(iso3);
-    const corBrasil = corDe("BRA");
-    const nomesCores = ["azul", "laranja", "verde", "amarelo", "rosa", "violeta"];
-    document.getElementById("corBrasil").textContent = corBrasil === COR_MEU_PAIS
-      ? "rosa" : nomesCores[PALETA_DESTAQUE.indexOf(corBrasil)];
+    const corDe = escolha.cor;
     const W = svg.node().clientWidth;
     const estreito = W < 620;
     // A coluna da direita tem um valor por país destacado, então cresce com a lista.

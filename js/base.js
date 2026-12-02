@@ -48,8 +48,8 @@ export const CONTORNO_BOLHA = tema("rgba(22, 29, 29, 0.35)", "rgba(221, 228, 227
 // Célula da matriz sem correlação calculada.
 export const SEM_DADO = tema("#f2f2f2", "#2a3232");
 export const DIVERGENTE = d3.piecewise(d3.interpolateLab, ["#fc6b38", tema("#f2f2f2", "#3a4444"), "#4b98aa"]);
-// Cor da distância até a curva. Laranja fica abaixo do que a renda prevê, azul-petróleo fica
-// acima. O meio é um cinza médio, e não a cor do fundo, para as bolhas perto da curva não sumirem.
+// Cor da distância até a linha. Laranja fica abaixo do que a renda prevê, azul-petróleo fica
+// acima. O meio é um cinza médio, e não a cor do fundo, para as bolhas perto da linha não sumirem.
 export const RESIDUO_CORES = tema(["#c4512b", "#c3c9cc", "#23808f"], ["#d9643c", "#7d878b", "#3aa3b5"]);
 export const RESIDUO = d3.piecewise(d3.interpolateLab, RESIDUO_CORES);
 // A cor por indicador usa o mesmo matiz do grupo de renda e segue a mesma regra de claro e escuro.
@@ -58,7 +58,7 @@ export const RAMPA = d3.interpolateLab(...RAMPA_CORES);
 
 // Nomes curtos para rótulos onde o nome completo não cabe.
 export const CURTO = {
-  pib_pc_ppp: "PIB por pessoa", expectativa_vida: "Expectativa de vida",
+  pib_pc_ppp: "PIB per capita", expectativa_vida: "Expectativa de vida",
   mortalidade_infantil: "Mortalidade infantil", fecundidade: "Fecundidade",
   acesso_eletricidade: "Acesso à eletricidade", uso_internet: "Uso de internet", populacao_urbana: "População urbana",
   agropecuaria_pib: "Agropecuária no PIB", agua_potavel: "Água potável",
