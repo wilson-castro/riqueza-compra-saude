@@ -23,11 +23,11 @@ const PASSOS = [
     notas: [{ iso3: "NGA", texto: "15,3 anos abaixo" }, { iso3: "SLB", texto: "7,1 anos acima" }] },
   { x: "pib_pc_ppp", y: "fecundidade", t: 2024, de: 1990, sel: ["KOR", "NGA", "BGD"],
     notas: [{ iso3: "KOR", texto: "0,75 filho por mulher" }, { iso3: "BGD", texto: "De 4,5 para 2,1 filhos" }] },
-  { x: "pib_pc_ppp", y: "populacao_65_mais", t: 2024, sel: ["JPN", "CHN"], rastro: false,
+  { x: "pib_pc_ppp", y: "populacao_65_mais", t: 2024, de: 1990, sel: ["JPN", "CHN"], rastro: false,
     notas: [{ iso3: "JPN", texto: "29,8% com 65 anos ou mais" }] },
   { x: "pib_pc_ppp", y: "diferenca_vida_genero", t: 2023, sel: ["UKR", "TGO", "BRA"], r: true,
     notas: [{ iso3: "UKR", texto: "Mulheres vivem 13,3 anos a mais" }, { iso3: "TGO", texto: "0,4 ano" }] },
-  { x: "pib_pc_ppp", y: "fecundidade_adolescente", t: 2023, sel: ["BRA", "NER", "KOR"], curva: true, r: true,
+  { x: "pib_pc_ppp", y: "fecundidade_adolescente", t: 2023, de: 1990, sel: ["BRA", "NER", "KOR"], curva: true, r: true,
     notas: [{ iso3: "NER", texto: "145 por mil" }, { iso3: "BRA", texto: "42,7 por mil" }] },
 ];
 
@@ -171,7 +171,7 @@ export function iniciarHistoria(D) {
     Object.assign(estado, { x: p.x, y: p.y, selecionados: new Set(p.sel), foco: p.foco ?? null,
                             curva: !!p.curva, mostrarR: !!p.r, cor: p.cor ?? "regiao",
                             layout: p.layout ?? "dispersao", rastro: p.rastro ?? true, notas: p.notas ?? [] });
-    repetir.hidden = p.de == null;
+    repetir.hidden = p.de == null && p.layout !== "fila";
     if (p.de != null && (mudaEixo || estado.t < p.t)) estado.notas = [];
     // Com os mesmos eixos, o tempo segue de onde está, sem voltar ao começo. Assim, passar de
     // uma parte para a seguinte não reinicia a animação que já estava em andamento.
@@ -196,7 +196,26 @@ export function iniciarHistoria(D) {
     estado.notas = p && Math.floor(estado.t) === p.t ? (p.notas ?? []) : [];
     mostrar();
   });
-  repetir.addEventListener("click", () => { const p = PASSOS[passoAtual]; if (p?.de != null) animar(p.de, p.t); });
+  // No passo da fila, a animação é a troca do gráfico de dispersão pela fila. Repetir mostra a
+  // dispersão de novo e depois leva as bolhas para a fila.
+  function repetirFila(p) {
+    cancelAnimationFrame(quadro);
+    clearTimeout(esperaAnimar);
+    if (reduzMovimento()) return;
+    const i = passoAtual;
+    Object.assign(estado, { layout: "dispersao", notas: [] });
+    mostrar(600);
+    esperaAnimar = setTimeout(() => {
+      if (passoAtual !== i) return;
+      Object.assign(estado, { layout: "fila", notas: p.notas ?? [] });
+      mostrar(1400);
+    }, 1200);
+  }
+  repetir.addEventListener("click", () => {
+    const p = PASSOS[passoAtual];
+    if (p?.de != null) animar(p.de, p.t);
+    else if (p?.layout === "fila") repetirFila(p);
+  });
 
   // Nomes de países e regiões no texto ganham a cor que têm no gráfico. Passar o mouse ou o foco
   // do teclado sobre o nome destaca o país, ou deixa só a região em evidência.

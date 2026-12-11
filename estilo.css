@@ -150,6 +150,10 @@ input[type=checkbox], input[type=radio] { accent-color: var(--md-primary); width
 .abertura-pe { display: grid; grid-template-columns: minmax(0, 60rem); }
 .abertura-pe .linha-fina { max-width: 38rem; }
 .abertura-fonte { max-width: 38rem; margin: 12px 0 0; font-size: 1rem; line-height: 1.5; color: var(--md-on-surface-variant); }
+/* Nota que o leitor abre com um clique. O resumo fica alinhado com o texto de cima. */
+.nota-clique { margin: 4px 0 8px; }
+.nota-clique summary { margin-left: -12px; font: 500 0.875rem/1.25rem var(--fonte); }
+.nota-clique p { margin: 6px 0 0; max-width: 44rem; }
 .linha-fina { font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.5; margin: 0; color: var(--md-on-surface-variant); }
 
 /* Convite para começar a história, em destaque no fim da abertura. */

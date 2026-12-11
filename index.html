@@ -62,7 +62,10 @@
     <h1>Riqueza compra saúde?</h1>
     <div class="abertura-pe">
       <p class="linha-fina">Quando um país fica mais rico, a população dele passa a viver mais e melhor? De 1990 a 2024, a expectativa de vida ao nascer no mundo passou de 65 para 73 anos. Esta página mostra onde esse ganho aconteceu e quanto ele acompanha a renda.</p>
-      <p class="abertura-fonte">Os dados vêm dos World Development Indicators, um banco público em que o Banco Mundial reúne estatísticas oficiais dos países e de agências internacionais, como a ONU. Aqui entram 217 países e 14 indicadores de renda, saúde, população e diferenças entre mulheres e homens. Cada valor é a média de um país inteiro. Por isso os gráficos mostram o que anda junto, e não o que causa o quê.</p>
+      <details class="nota-clique abertura-fonte">
+        <summary>Sobre os dados</summary>
+        <p>Os dados vêm dos World Development Indicators, um banco público em que o Banco Mundial reúne estatísticas oficiais dos países e de agências internacionais, como a ONU. Aqui entram 217 países e 14 indicadores de renda, saúde, população e diferenças entre mulheres e homens. Cada valor é a média de um país inteiro. Por isso os gráficos mostram o que anda junto, e não o que causa o quê.</p>
+      </details>
       <!-- Guia de uso logo na abertura, para o leitor saber desde o começo como a página funciona. -->
       <ol class="como-usar" aria-label="Como usar esta página">
         <li><strong>Escolha o país</strong><span>O país definido no mapa abaixo fica destacado durante toda a história.</span></li>
@@ -174,11 +177,6 @@
           <p>A inclinação da linha mostra a proporção. Cada vez que a renda dobra, a expectativa de vida
             esperada sobe cerca de 3,6 anos. Passar de 1 mil para 2 mil dólares soma tantos anos quanto
             passar de 10 mil para 20 mil. Por isso cada dólar a mais pesa muito mais num país pobre.</p>
-          <p>Essa forma da relação entre renda e expectativa de vida foi descrita por Preston (1975).
-            A linha compara países diferentes no mesmo ano. Ela não mostra o que acontece com um país
-            quando ele enriquece.</p>
-          <p>A cor da bolha mostra a distância do país até essa linha.
-            Os países em azul-petróleo vivem mais do que a renda prevê, e os em laranja vivem menos.</p>
           <p>A <span class="ref" data-iso3="NGA" tabindex="0">Nigéria</span> tem renda maior que a <span class="ref" data-iso3="ETH" tabindex="0">Etiópia</span> e vive menos, 54,5 anos contra 67,3. Ela fica 15 anos abaixo do que a linha prevê para a sua renda.</p>
         </div>
       </article>
@@ -252,11 +250,14 @@
       <p>Cada linha é um país, e a cor mostra a sua região. Clique numa linha ou digite o nome de um país para destacá-lo.
         Um novo clique na linha tira o destaque. Os botões de região deixam só aquela região em evidência,
         e um novo clique mostra todas de novo. O Brasil começa destacado.</p>
-      <p class="nota">A expectativa de vida de um ano usa só as mortes daquele ano. Por isso um ano de guerra ou
+      <details class="nota-clique">
+        <summary>Por que algumas linhas sobem e descem tanto?</summary>
+        <p class="nota">A expectativa de vida de um ano usa só as mortes daquele ano. Por isso um ano de guerra ou
         epidemia derruba o valor, e ele volta quando as mortes diminuem. Os valores vêm das estimativas da ONU,
         que o Banco Mundial repassa. Em países com conflito e pouco registro de óbitos, essas estimativas têm
         saltos difíceis de acreditar. A República Centro-Africana,
         por exemplo, aparece com 18,8 anos em 2022 e 57,4 em 2023.</p>
+      </details>
     </div>
     <figure class="figura">
       <div class="controles-grafico">
