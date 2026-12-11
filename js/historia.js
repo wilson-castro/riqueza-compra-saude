@@ -17,7 +17,7 @@ const PASSOS = [
   { x: "pib_pc_ppp", y: "expectativa_vida", t: 2024, de: 1990, sel: [] },
   { x: "pib_pc_ppp", y: "expectativa_vida", t: 2024, de: 1990, sel: ["CHN", "IND"],
     notas: [{ iso3: "CHN", texto: "PIB per capita 13,6 vezes maior", lado: "direita" }, { iso3: "IND", texto: "De 58,6 para 72,0 anos", lado: "esquerda" }] },
-  { x: "pib_pc_ppp", y: "expectativa_vida", t: 2023, sel: ["NGA", "ETH"], cor: "residuo",
+  { x: "pib_pc_ppp", y: "expectativa_vida", t: 2023, de: 1990, sel: ["NGA", "ETH"], cor: "residuo",
     notas: [{ iso3: "NGA", texto: "15 anos abaixo da linha" }, { iso3: "ETH", texto: "Renda menor, expectativa de vida maior" }] },
   { x: "pib_pc_ppp", y: "expectativa_vida", t: 2023, sel: ["NGA", "SLB", "BRA"], cor: "residuo", layout: "fila",
     notas: [{ iso3: "NGA", texto: "15,3 anos abaixo" }, { iso3: "SLB", texto: "7,1 anos acima" }] },
@@ -25,7 +25,7 @@ const PASSOS = [
     notas: [{ iso3: "KOR", texto: "0,75 filho por mulher" }, { iso3: "BGD", texto: "De 4,5 para 2,1 filhos" }] },
   { x: "pib_pc_ppp", y: "populacao_65_mais", t: 2024, de: 1990, sel: ["JPN", "CHN"], rastro: false,
     notas: [{ iso3: "JPN", texto: "29,8% com 65 anos ou mais" }] },
-  { x: "pib_pc_ppp", y: "diferenca_vida_genero", t: 2023, sel: ["UKR", "TGO", "BRA"], r: true,
+  { x: "pib_pc_ppp", y: "diferenca_vida_genero", t: 2023, de: 1990, sel: ["UKR", "TGO", "BRA"], r: true,
     notas: [{ iso3: "UKR", texto: "Mulheres vivem 13,3 anos a mais" }, { iso3: "TGO", texto: "0,4 ano" }] },
   { x: "pib_pc_ppp", y: "fecundidade_adolescente", t: 2023, de: 1990, sel: ["BRA", "NER", "KOR"], curva: true, r: true,
     notas: [{ iso3: "NER", texto: "145 por mil" }, { iso3: "BRA", texto: "42,7 por mil" }] },
@@ -177,7 +177,7 @@ export function iniciarHistoria(D) {
     // uma parte para a seguinte não reinicia a animação que já estava em andamento.
     if (!mudaEixo) {
       if (p.de != null && estado.t < p.t) animar(estado.t, p.t);
-      else { estado.t = p.de != null ? Math.max(estado.t, p.t) : p.t; mostrar(reduzMovimento() ? 0 : 600); }
+      else { estado.t = p.t; mostrar(reduzMovimento() ? 0 : 600); }
     } else {
       estado.t = p.de ?? p.t;
       mostrar(reduzMovimento() || p.rastro === false ? 0 : 1400);
