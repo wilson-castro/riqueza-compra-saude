@@ -61,7 +61,8 @@
   <div class="abertura-texto">
     <h1>Riqueza compra saúde?</h1>
     <div class="abertura-pe">
-      <p class="linha-fina">A expectativa de vida ao nascer no mundo passou de 65 anos em 1990 para 73 anos em 2024. Esta página usa dados do Banco Mundial sobre 217 países para ver onde esse ganho acontece e como ele se relaciona com a renda.</p>
+      <p class="linha-fina">Quando um país fica mais rico, a população dele passa a viver mais e melhor? De 1990 a 2024, a expectativa de vida ao nascer no mundo passou de 65 para 73 anos. Esta página mostra onde esse ganho aconteceu e quanto ele acompanha a renda.</p>
+      <p class="abertura-fonte">Os dados vêm dos World Development Indicators, um banco público em que o Banco Mundial reúne estatísticas oficiais dos países e de agências internacionais, como a ONU. Aqui entram 217 países e 14 indicadores de renda, saúde, população e diferenças entre mulheres e homens. Cada valor é a média de um país inteiro. Por isso os gráficos mostram o que anda junto, e não o que causa o quê.</p>
       <!-- Guia de uso logo na abertura, para o leitor saber desde o começo como a página funciona. -->
       <ol class="como-usar" aria-label="Como usar esta página">
         <li><strong>Escolha o país</strong><span>O país definido no mapa abaixo fica destacado durante toda a história.</span></li>
@@ -126,8 +127,11 @@
           <p class="marco">1990</p>
           <h2>Como ler o gráfico</h2>
           <p>Cada bolha é um país, e o tamanho dela mostra a população. O eixo horizontal é o PIB per capita em paridade de poder de compra (PPC).
-            A PPC corrige a diferença de preços entre países. O PIB per capita está em dólares internacionais de 2021.
-            O eixo vertical é a expectativa de vida ao nascer.</p>
+            A PPC converte a renda de cada país pelo que ela compra lá dentro, e não pelo câmbio. Os valores estão em dólares internacionais de 2021.
+            Esse eixo usa escala logarítmica, em que distâncias iguais multiplicam o valor pelo mesmo número.
+            De 1 mil a 10 mil dólares ocupa o mesmo espaço que de 10 mil a 100 mil. Assim, países pobres e ricos cabem no mesmo gráfico.</p>
+          <p>O eixo vertical é a expectativa de vida ao nascer. Ela diz quantos anos viveria, em média, um bebê nascido naquele ano, se as taxas de mortalidade de cada idade continuassem iguais.</p>
+          <button class="link-discreto abrir-ppc" type="button" aria-haspopup="dialog">O que é PIB per capita em PPC?</button>
           <p>Em 1990, a maior parte dos <span class="ref" data-regiao="africa" tabindex="0">países africanos</span>, em vermelho, fica no canto inferior esquerdo.
             A expectativa de vida média na África Subsaariana, por exemplo, era de 50 anos.</p>
         </div>
@@ -136,12 +140,14 @@
       <article class="passo" data-passo="1">
         <div class="passo-texto">
           <p class="marco">De 1990 a 2024</p>
-          <h2>De 1990 a 2024</h2>
+          <h2>O mundo ficou mais rico e passou a viver mais?</h2>
           <p>Com o passar dos anos, quase todas as bolhas sobem e andam para a direita. A expectativa de
             vida no mundo foi de 65,1 para 73,5 anos, e o PIB per capita quase dobrou.</p>
           <p>A expectativa de vida subiu em quase todos os países, mesmo nos que cresceram pouco. Entre
             1990 e 2023, o crescimento do PIB per capita de cada país quase não se relaciona com os anos
             de vida que ele ganhou (correlação de 0,12).</p>
+          <p>A correlação vai de −1 a 1. Perto de 1, as duas medidas sobem juntas. Perto de 0, saber uma quase não ajuda a prever a outra.</p>
+          <button class="link-discreto abrir-correlacao" type="button" aria-haspopup="dialog">O que é correlação?</button>
           <p>A África Subsaariana ganhou 12,8 anos de vida de 1990 a 2024. Mesmo assim, continua sendo a
             região com a menor expectativa de vida.</p>
         </div>
@@ -162,8 +168,15 @@
         <div class="passo-texto">
           <p class="marco">2023</p>
           <h2>Quem vive o que a renda prevê?</h2>
-          <p>A linha tracejada mostra a expectativa de vida esperada para cada nível de renda em 2023. A
-            correlação entre as duas medidas é de 0,86.</p>
+          <p>A linha tracejada é a reta que melhor resume a relação entre renda e expectativa de vida em 2023.
+            Para cada nível de renda, ela dá a expectativa de vida esperada. A correlação entre as duas
+            medidas é de 0,86. É uma relação forte, mas não perfeita, e por isso há países longe da linha.</p>
+          <p>A inclinação da linha mostra a proporção. Cada vez que a renda dobra, a expectativa de vida
+            esperada sobe cerca de 3,6 anos. Passar de 1 mil para 2 mil dólares soma tantos anos quanto
+            passar de 10 mil para 20 mil. Por isso cada dólar a mais pesa muito mais num país pobre.</p>
+          <p>Essa forma da relação entre renda e expectativa de vida foi descrita por Preston (1975).
+            A linha compara países diferentes no mesmo ano. Ela não mostra o que acontece com um país
+            quando ele enriquece.</p>
           <p>A cor da bolha mostra a distância do país até essa linha.
             Os países em azul-petróleo vivem mais do que a renda prevê, e os em laranja vivem menos.</p>
           <p>A <span class="ref" data-iso3="NGA" tabindex="0">Nigéria</span> tem renda maior que a <span class="ref" data-iso3="ETH" tabindex="0">Etiópia</span> e vive menos, 54,5 anos contra 67,3. Ela fica 15 anos abaixo do que a linha prevê para a sua renda.</p>
@@ -185,7 +198,7 @@
       <article class="passo" data-passo="5">
         <div class="passo-texto">
           <p class="marco">De 1990 a 2024</p>
-          <h2>Fecundidade</h2>
+          <h2>Mais renda, menos filhos?</h2>
           <p>Aqui o eixo vertical passa a mostrar a fecundidade, que é o número médio de filhos por
             mulher. No mundo, ela caiu de 3,3 em 1990 para 2,2 em 2024.</p>
           <p>Em <span class="ref" data-iso3="BGD" tabindex="0">Bangladesh</span>, a queda foi de 4,5 para 2,1 filhos. A <span class="ref" data-iso3="KOR" tabindex="0">Coreia do Sul</span> chegou a 0,75, um dos valores
@@ -196,7 +209,7 @@
       <article class="passo" data-passo="6">
         <div class="passo-texto">
           <p class="marco">2024</p>
-          <h2>População idosa</h2>
+          <h2>O mundo está envelhecendo?</h2>
           <p>Com menos nascimentos e vidas mais longas, cresce a parcela da população com 65 anos ou mais.
             Em 2024, ela era de 10,2% no mundo.</p>
           <p>No <span class="ref" data-iso3="JPN" tabindex="0">Japão</span>, essa parcela chegou a 29,8%. Na <span class="ref" data-iso3="CHN" tabindex="0">China</span>, era de 14,7%.</p>
@@ -206,7 +219,7 @@
       <article class="passo" data-passo="7">
         <div class="passo-texto">
           <p class="marco">2023</p>
-          <h2>Mulheres e homens</h2>
+          <h2>Quanto as mulheres vivem a mais que os homens?</h2>
           <p>O eixo vertical mostra quantos anos as mulheres vivem a mais que os homens. Essa diferença
             quase não acompanha a renda, e a correlação fica perto de zero.</p>
           <p>A diferença é de 13,3 anos na <span class="ref" data-iso3="UKR" tabindex="0">Ucrânia</span>, de 6,2 anos no <span class="ref" data-iso3="BRA" tabindex="0">Brasil</span> e de 0,4 ano no <span class="ref" data-iso3="TGO" tabindex="0">Togo</span>. Países
@@ -217,12 +230,14 @@
       <article class="passo" data-passo="8">
         <div class="passo-texto">
           <p class="marco">2023</p>
-          <h2>Gravidez na adolescência</h2>
+          <h2>A gravidez na adolescência cai com a renda?</h2>
           <p>Este indicador conta os nascimentos por mil mulheres de 15 a 19 anos. Entre os indicadores
             das diferenças entre mulheres e homens, é o único que cai de forma clara quando a renda cresce.</p>
           <p>O <span class="ref" data-iso3="NER" tabindex="0">Níger</span> tem 145 nascimentos por mil, e a <span class="ref" data-iso3="KOR" tabindex="0">Coreia do Sul</span> tem menos de 1. O <span class="ref" data-iso3="BRA" tabindex="0">Brasil</span> tem 42,7.
             É mais que a mediana dos países de renda média-alta, de 27,5, e perto da mediana da América
             Latina e Caribe, de 39,4.</p>
+          <p>A mediana é o valor do meio quando os países são postos em ordem. Renda média-alta é o grupo
+            em que o Banco Mundial classifica o Brasil.</p>
         </div>
       </article>
     </div>
@@ -230,13 +245,18 @@
 
   <section class="capitulo" aria-labelledby="tCovid">
     <div class="texto">
-      <h2 id="tCovid">COVID-19 e expectativa de vida</h2>
+      <h2 id="tCovid">Quanto a COVID-19 tirou da expectativa de vida?</h2>
       <p>Entre 2019 e 2021, a expectativa de vida caiu em 182 dos 217 países. A queda foi de 1,7 ano
         no mundo, de 2,8 anos no Brasil e de 3,5 anos na Índia.</p>
       <p>Em 2023, 186 países já tinham recuperado a expectativa de vida de 2019 ou superado esse valor.</p>
       <p>Cada linha é um país, e a cor mostra a sua região. Clique numa linha ou digite o nome de um país para destacá-lo.
         Um novo clique na linha tira o destaque. Os botões de região deixam só aquela região em evidência,
         e um novo clique mostra todas de novo. O Brasil começa destacado.</p>
+      <p class="nota">A expectativa de vida de um ano usa só as mortes daquele ano. Por isso um ano de guerra ou
+        epidemia derruba o valor, e ele volta quando as mortes diminuem. Os valores vêm das estimativas da ONU,
+        que o Banco Mundial repassa. Em países com conflito e pouco registro de óbitos, essas estimativas têm
+        saltos difíceis de acreditar. A República Centro-Africana,
+        por exemplo, aparece com 18,8 anos em 2022 e 57,4 em 2023.</p>
     </div>
     <figure class="figura">
       <div class="controles-grafico">
@@ -250,7 +270,7 @@
 
   <section class="capitulo" aria-labelledby="tBrasil">
     <div class="texto">
-      <h2 id="tBrasil">O Brasil comparado com outros países</h2>
+      <h2 id="tBrasil">Onde está o Brasil?</h2>
       <p>Cada linha é um indicador em 2023, e cada ponto é um país. O Brasil é o ponto grande em azul. Os pontos cinza-escuros são os países do grupo escolhido, e o traço vertical marca
         a mediana desse grupo.</p>
       <p>Digite o nome de outros países para compará-los com o Brasil. À direita estão o valor de
@@ -346,7 +366,8 @@
       <div class="visao">
         <h3>Correlação entre os indicadores em <span id="anoMatriz"></span></h3>
         <p class="sobre-eixo ligacao-visao"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 8H7a4 4 0 0 0 0 8h3m4-8h3a4 4 0 0 1 0 8h-3M8 12h8"/></svg>Clique para escolher os eixos</p>
-        <p class="nota">Verde-azulado quando os dois sobem juntos, laranja quando um sobe e o outro desce. PIB e mortalidade infantil entram em log. Clique numa célula para comparar esse par no gráfico de bolhas.</p>
+        <p class="nota">Cada célula mostra a correlação entre dois indicadores, de −1 a 1. Verde-azulado quando os dois sobem juntos, laranja quando um sobe e o outro desce. PIB e mortalidade infantil entram em log. Clique numa célula para comparar esse par no gráfico de bolhas.</p>
+        <button class="link-discreto abrir-correlacao" type="button" aria-haspopup="dialog">O que é correlação?</button>
         <svg id="svgMatriz" role="group" aria-label="Matriz de correlação"></svg>
         <div id="compararMatriz" class="comparar-matriz" hidden>
           <p id="parMatriz"></p>
@@ -413,11 +434,40 @@
 
     <details class="tabela">
       <summary>Ver os dados em tabela</summary>
-      <table id="tabelaDados">
-        <caption id="legendaTabela"></caption>
-        <thead></thead>
-        <tbody></tbody>
-      </table>
+      <div class="filtros-tabela">
+        <label class="campo-tabela">Buscar país
+          <input type="search" id="buscaTabela" placeholder="Nome do país" autocomplete="off">
+        </label>
+        <label class="campo-tabela">Região
+          <select id="regiaoTabela"><option value="">Todas</option></select>
+        </label>
+        <label class="campo-tabela">Grupo de renda
+          <select id="rendaTabela"><option value="">Todos</option></select>
+        </label>
+        <label class="campo-tabela">Linhas por página
+          <select id="porPaginaTabela">
+            <option value="10">10</option>
+            <option value="25" selected>25</option>
+            <option value="50">50</option>
+            <option value="0">Todas</option>
+          </select>
+        </label>
+        <label class="marcar-tabela"><input type="checkbox" id="soAcompanhadosTabela"> Só os países acompanhados</label>
+        <button type="button" class="limpar" id="limparTabela">Limpar filtros</button>
+      </div>
+      <p class="nota" id="resumoTabela" aria-live="polite"></p>
+      <div class="rolagem-tabela" tabindex="0" role="region" aria-labelledby="legendaTabela">
+        <table id="tabelaDados">
+          <caption id="legendaTabela"></caption>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <nav class="paginas-tabela" aria-label="Páginas da tabela">
+        <button type="button" class="botao-discreto" id="paginaAnterior">Anterior</button>
+        <span id="paginaAtual"></span>
+        <button type="button" class="botao-discreto" id="paginaSeguinte">Próxima</button>
+      </nav>
     </details>
   </section>
 </main>
@@ -437,8 +487,10 @@
       <h2>Como foi feito</h2>
       <p>Gráficos feitos com D3.js. A animação das bolhas segue o Gapminder Tools e o exemplo
         "The Wealth &amp; Health of Nations", de Mike Bostock. As regiões seguem o Gapminder Tools, com a Oceania separada da Ásia e cores próprias.
-        Os componentes, as cores da página e a fonte Roboto seguem o Material Design 3. A correlação é a de Pearson, com PIB e
-        mortalidade infantil em log.</p>
+        Os componentes, as cores da página e a fonte Roboto seguem o Material Design 3. A correlação é a de Pearson (1896), com PIB e
+        mortalidade infantil em log. A linha de tendência é uma reta de mínimos quadrados (Legendre, 1805) sobre o logaritmo do
+        PIB per capita, como na relação descrita por Preston (1975). A conversão por PPC vem do International Comparison
+        Program, do Banco Mundial. As referências completas estão na janela "O que é correlação?" e na explicação da PPC, em "Sobre este gráfico".</p>
       <p>Dois sites serviram de inspiração. O <a href="https://www.gapminder.org/tools/">Gapminder Tools</a>
         inspirou o gráfico de bolhas. O <a href="https://datatopics.worldbank.org/sdgatlas/">Atlas of
         Sustainable Development Goals 2023</a>, do Banco Mundial, inspirou a forma de contar a história,
@@ -472,7 +524,61 @@
 <dialog id="dialogoSobre" class="dialogo-sobre" aria-labelledby="tituloSobre">
   <h2 id="tituloSobre">Sobre este gráfico</h2>
   <dl id="sobreHistoria"></dl>
+  <section class="explica-ppc" id="explicaPPC" aria-labelledby="tituloPPC">
+    <h3 id="tituloPPC">O que é PIB per capita em PPC</h3>
+    <p>O PIB é o valor de tudo o que um país produz em um ano. Dividido pelo número de habitantes,
+      ele vira o PIB per capita, que é quanto o país produz, em média, por pessoa.</p>
+    <p>Para comparar países, é preciso pôr todos na mesma moeda. Converter pelo câmbio do dia engana,
+      porque os preços mudam muito de um país para outro. Com o mesmo dinheiro, compra-se mais comida,
+      aluguel ou serviços num país pobre do que num país rico.</p>
+    <p>A paridade de poder de compra (PPC) corrige isso. O Banco Mundial pesquisa os preços de uma
+      mesma lista de produtos e serviços em cada país. Com eles, calcula quanto da moeda local compra
+      o mesmo que 1 dólar compra nos Estados Unidos.</p>
+    <p>Um exemplo com números inventados ajuda. Suponha que uma cesta de compras custe 100 dólares
+      nos Estados Unidos e 250 reais no Brasil. Pela PPC, 250 reais equivalem a 100 dólares. Se o
+      câmbio estiver em 5 reais por dólar, esses mesmos 250 reais virariam só 50 dólares. A PPC mostra
+      o que a renda compra de fato, e o câmbio, não.</p>
+    <p>O resultado sai em dólares internacionais, uma moeda de referência que compra em cada país o
+      que 1 dólar compra nos Estados Unidos. Aqui os valores estão a preços de 2021. Isso tira o efeito
+      da inflação e permite comparar anos diferentes.</p>
+    <p>O PIB per capita é uma média. Ele não mostra como a renda se divide entre as pessoas do país.</p>
+    <h3>Referência</h3>
+    <ul class="referencias">
+      <li>WORLD BANK. International Comparison Program (ICP). <a href="https://www.worldbank.org/en/programs/icp">https://www.worldbank.org/en/programs/icp</a>.</li>
+    </ul>
+  </section>
   <button id="fecharSobre" class="botao-discreto" type="button">Fechar</button>
+</dialog>
+
+<dialog id="dialogoCorrelacao" class="dialogo-sobre" aria-labelledby="tituloCorrelacao">
+  <h2 id="tituloCorrelacao">O que é correlação</h2>
+  <div class="explica-ppc">
+    <p>A correlação é um número que mede quanto duas medidas andam juntas entre os países. Ela vai
+      de −1 a 1.</p>
+    <p>Perto de 1, quando uma medida é alta, a outra também costuma ser. Em 2023, a correlação entre
+      a renda e a expectativa de vida é de 0,86. No gráfico, as bolhas formam uma faixa que sobe para
+      a direita.</p>
+    <p>Perto de −1, quando uma medida é alta, a outra costuma ser baixa. A renda e a gravidez na
+      adolescência têm correlação de −0,76.</p>
+    <p>Perto de 0, saber uma medida quase não ajuda a prever a outra. O crescimento da renda de cada
+      país de 1990 a 2023 e os anos de vida que ele ganhou têm correlação de 0,12.</p>
+    <p>A correlação diz quão perto da linha de tendência os países ficam. Ela não diz quanto uma
+      medida muda quando a outra muda, e quem diz isso é a inclinação da linha. Em 2023, cada vez que
+      a renda dobra, a expectativa de vida esperada sobe cerca de 3,6 anos.</p>
+    <p>Correlação também não prova causa. Duas medidas podem subir juntas porque uma terceira coisa
+      empurra as duas.</p>
+    <p>O site usa a correlação de Pearson (Pearson, 1896). O PIB per capita e a mortalidade infantil
+      entram em escala logarítmica, como nos eixos dos gráficos. A linha de tendência é uma reta de
+      mínimos quadrados (Legendre, 1805), o método que escolhe a reta mais próxima de todos os pontos.
+      Ela liga a expectativa de vida ao logaritmo do PIB per capita, a relação descrita por Preston (1975).</p>
+    <h3>Referências</h3>
+    <ul class="referencias">
+      <li>LEGENDRE, A.-M. Nouvelles méthodes pour la détermination des orbites des comètes. Paris: Firmin Didot, 1805.</li>
+      <li>PEARSON, K. Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia. Philosophical Transactions of the Royal Society of London, Series A, v. 187, p. 253–318, 1896.</li>
+      <li>PRESTON, S. H. The changing relation between mortality and level of economic development. Population Studies, v. 29, n. 2, p. 231–248, 1975.</li>
+    </ul>
+  </div>
+  <button id="fecharCorrelacao" class="botao-discreto" type="button">Fechar</button>
 </dialog>
 
 <dialog id="tutorialPainel" class="tutorial" role="dialog" aria-modal="true" aria-labelledby="tituloTutorial" aria-describedby="textoTutorial" tabindex="-1">

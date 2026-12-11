@@ -149,6 +149,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--md-primary); width
 }
 .abertura-pe { display: grid; grid-template-columns: minmax(0, 60rem); }
 .abertura-pe .linha-fina { max-width: 38rem; }
+.abertura-fonte { max-width: 38rem; margin: 12px 0 0; font-size: 1rem; line-height: 1.5; color: var(--md-on-surface-variant); }
 .linha-fina { font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.5; margin: 0; color: var(--md-on-surface-variant); }
 
 /* Convite para começar a história, em destaque no fim da abertura. */
@@ -400,11 +401,35 @@ details summary:hover { background: color-mix(in srgb, var(--md-primary) 8%, tra
 .todos-indicadores dd { margin: 2px 0 0; color: var(--md-on-surface-variant); }
 
 details.tabela { margin-top: 40px; }
-details.tabela table { border-collapse: collapse; width: 100%; max-width: 52rem; margin: 12px 0; font: 400 0.875rem/1.25rem var(--fonte); font-variant-numeric: tabular-nums; }
-details.tabela caption { text-align: left; color: var(--md-on-surface-variant); padding-bottom: 8px; }
-details.tabela th, details.tabela td { padding: 8px 12px; border-bottom: 1px solid var(--md-outline-variant); text-align: right; }
-details.tabela th[scope=row], details.tabela thead th:first-child { text-align: left; font-weight: 500; }
-details.tabela thead th { font-weight: 500; color: var(--md-on-surface-variant); }
+/* Busca e filtros ficam numa linha que quebra em telas estreitas. */
+.filtros-tabela { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 16px 0 8px; }
+.campo-tabela { display: flex; flex-direction: column; gap: 4px; font: 500 0.75rem/1rem var(--fonte); color: var(--md-on-surface-variant); }
+.campo-tabela select { min-width: 10rem; }
+.campo-tabela input[type=search] {
+  height: 48px; width: 16rem; max-width: 100%; padding: 0 16px; font: 400 1rem/1.5rem var(--fonte); color: var(--md-on-surface);
+  background: var(--md-surface-lowest); border: 1px solid var(--md-outline); border-radius: var(--md-forma-xs);
+}
+.campo-tabela input[type=search]:hover { border-color: var(--md-on-surface); }
+.campo-tabela input[type=search]:focus { outline: none; border-color: var(--md-primary); box-shadow: inset 0 0 0 1px var(--md-primary); }
+.marcar-tabela { display: inline-flex; align-items: center; gap: 8px; height: 48px; font-size: 0.875rem; }
+/* A tabela rola dentro da própria caixa, com o cabeçalho e a coluna do país fixos. */
+.rolagem-tabela { max-height: 32rem; max-width: 64rem; overflow: auto; border: 1px solid var(--md-outline-variant); border-radius: var(--md-forma-xs); }
+.rolagem-tabela:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+details.tabela table { border-collapse: separate; border-spacing: 0; width: 100%; font: 400 0.875rem/1.25rem var(--fonte); font-variant-numeric: tabular-nums; }
+details.tabela caption { text-align: left; color: var(--md-on-surface-variant); padding: 8px 12px; }
+details.tabela th, details.tabela td { padding: 8px 12px; border-bottom: 1px solid var(--md-outline-variant); text-align: right; white-space: nowrap; }
+details.tabela .coluna-texto, details.tabela th[scope=row] { text-align: left; }
+details.tabela th[scope=row] { font-weight: 500; position: sticky; left: 0; background: var(--md-surface); }
+details.tabela thead th { position: sticky; top: 0; z-index: 1; background: var(--md-surface-container); font-weight: 500; color: var(--md-on-surface-variant); padding: 0; }
+details.tabela thead th:first-child { left: 0; z-index: 2; }
+details.tabela tbody tr:hover th, details.tabela tbody tr:hover td { background: var(--md-surface-high); }
+details.tabela tbody tr.acompanhado th[scope=row] { color: var(--md-primary); }
+.ordenar { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 8px 12px; cursor: pointer; text-align: inherit; font: inherit; color: inherit; }
+.ordenar:hover { color: var(--md-on-surface); }
+.ordenar:focus-visible { outline: 2px solid var(--md-primary); outline-offset: -2px; }
+details.tabela thead th[aria-sort] { color: var(--md-on-surface); }
+.paginas-tabela { display: flex; align-items: center; gap: 16px; margin: 12px 0; font-size: 0.875rem; }
+.paginas-tabela button:disabled { opacity: 0.38; cursor: default; background: none; }
 
 /* ---------- Rodapé ---------- */
 .rodape { padding: 10vh var(--margem) 8vh; border-top: 1px solid var(--md-outline-variant); }
@@ -665,6 +690,11 @@ svg { display: block; width: 100%; overflow: visible; user-select: none; font-fa
 .dialogo-sobre dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0 0 20px; font-size: 0.875rem; line-height: 1.25rem; }
 .dialogo-sobre dt { font-weight: 500; }
 .dialogo-sobre dd { margin: 0; color: var(--md-on-surface-variant); }
+.explica-ppc { margin: 0 0 20px; padding-top: 16px; border-top: 1px solid var(--md-outline-variant); }
+.explica-ppc h3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; margin: 0 0 8px; }
+.explica-ppc h3 + .referencias, .referencias { margin: 0 0 10px; padding-left: 1.25rem; font-size: 0.8125rem; line-height: 1.25rem; color: var(--md-on-surface-variant); max-width: 36rem; }
+.referencias li { margin-bottom: 6px; overflow-wrap: anywhere; }
+.explica-ppc p { margin: 0 0 10px; font-size: 0.875rem; line-height: 1.375rem; color: var(--md-on-surface-variant); max-width: 36rem; }
 @media (max-width: 600px) { .dialogo-sobre dl { grid-template-columns: 1fr; gap: 2px; } .dialogo-sobre dd { margin-bottom: 8px; } }
 .legenda-pop { display: flex; align-items: flex-end; gap: 8px; margin-left: auto; }
 .rotulo-tamanho { font: 500 0.75rem/1rem var(--fonte); color: var(--md-on-surface-variant); }

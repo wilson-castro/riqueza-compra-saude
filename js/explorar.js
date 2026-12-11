@@ -627,17 +627,110 @@ export function iniciarPainel(D) {
   }
 
   // ---------- Tabela, para quem não lê o gráfico ----------
+  // A tabela tem busca, filtros, ordenação por coluna e páginas. As colunas "x" e "y" seguem os
+  // eixos escolhidos nas bolhas, então a ordenação por elas continua valendo quando o eixo muda.
+  const vistaTabela = { busca: "", regiao: "", renda: "", soAcompanhados: false, coluna: "pais", sentido: 1, porPagina: 25, pagina: 0 };
+  const textoSemAcento = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const colunasTabela = () => [
+    { chave: "pais", nome: "País", texto: true, valor: d => d.pais },
+    { chave: "regiao", nome: "Região", texto: true, valor: d => REGIOES4[d.regiao4]?.nome ?? null },
+    { chave: "renda", nome: "Grupo de renda", texto: true, valor: d => RENDA[d.renda]?.nome ?? null,
+      // O grupo de renda tem ordem, da renda baixa para a alta.
+      ordem: d => { const i = Object.keys(RENDA).indexOf(d.renda); return i < 0 ? null : i; } },
+    { chave: "x", nome: D.META[estado.x].nome, valor: d => d[estado.x], mostrar: d => fmt(d[estado.x]) },
+    { chave: "y", nome: D.META[estado.y].nome, valor: d => d[estado.y], mostrar: d => fmt(d[estado.y]) },
+    { chave: "populacao", nome: "População", valor: d => d.populacao, mostrar: d => fmtPop(d.populacao) },
+  ];
+
+  d3.select("#regiaoTabela").selectAll("option.r").data(Object.entries(REGIOES4)).join("option")
+    .attr("class", "r").attr("value", d => d[0]).text(d => d[1].nome);
+  d3.select("#rendaTabela").selectAll("option.r").data(Object.entries(RENDA)).join("option")
+    .attr("class", "r").attr("value", d => d[0]).text(d => d[1].nome);
+  const mudarVista = (campo, valor) => { vistaTabela[campo] = valor; vistaTabela.pagina = 0; tabela(); };
+  $("buscaTabela").addEventListener("input", e => mudarVista("busca", e.target.value));
+  $("regiaoTabela").addEventListener("change", e => mudarVista("regiao", e.target.value));
+  $("rendaTabela").addEventListener("change", e => mudarVista("renda", e.target.value));
+  $("porPaginaTabela").addEventListener("change", e => mudarVista("porPagina", +e.target.value));
+  $("soAcompanhadosTabela").addEventListener("change", e => mudarVista("soAcompanhados", e.target.checked));
+  $("limparTabela").addEventListener("click", () => {
+    Object.assign(vistaTabela, { busca: "", regiao: "", renda: "", soAcompanhados: false, pagina: 0 });
+    $("buscaTabela").value = "";
+    $("regiaoTabela").value = "";
+    $("rendaTabela").value = "";
+    $("soAcompanhadosTabela").checked = false;
+    tabela();
+  });
+  $("paginaAnterior").addEventListener("click", () => { vistaTabela.pagina--; tabela(); });
+  $("paginaSeguinte").addEventListener("click", () => { vistaTabela.pagina++; tabela(); });
+
+  function ordenarPor(chave, texto) {
+    if (vistaTabela.coluna === chave) vistaTabela.sentido *= -1;
+    else {
+      vistaTabela.coluna = chave;
+      // Texto começa de A a Z. Número começa do maior, que é o que o leitor costuma procurar.
+      vistaTabela.sentido = texto ? 1 : -1;
+    }
+    vistaTabela.pagina = 0;
+    tabela();
+  }
+
   function tabela() {
     const ano = anoInteiro();
-    const linhas = [...D.linhaDe.values()].map(m => m.get(ano)).filter(Boolean)
-      .sort((a, b) => a.pais.localeCompare(b.pais, "pt-BR"));
+    const colunas = colunasTabela();
+    const busca = textoSemAcento(vistaTabela.busca.trim());
+    const todas = [...D.linhaDe.values()].map(m => m.get(ano)).filter(Boolean);
+    const linhas = todas.filter(d =>
+      (!busca || textoSemAcento(d.pais).includes(busca)) &&
+      (!vistaTabela.regiao || d.regiao4 === vistaTabela.regiao) &&
+      (!vistaTabela.renda || d.renda === vistaTabela.renda) &&
+      (!vistaTabela.soAcompanhados || estado.selecionados.has(d.iso3)));
+
+    // País sem o dado vai para o fim nos dois sentidos, para não ocupar o topo da lista.
+    const col = colunas.find(c => c.chave === vistaTabela.coluna);
+    const chaveOrdem = col.ordem ?? col.valor;
+    linhas.sort((a, b) => {
+      const va = chaveOrdem(a), vb = chaveOrdem(b);
+      if (va == null || vb == null) return (va == null) - (vb == null) || a.pais.localeCompare(b.pais, "pt-BR");
+      const r = typeof va === "string" ? va.localeCompare(vb, "pt-BR") : va - vb;
+      return r * vistaTabela.sentido || a.pais.localeCompare(b.pais, "pt-BR");
+    });
+
+    const porPagina = vistaTabela.porPagina || linhas.length || 1;
+    const paginas = Math.max(1, Math.ceil(linhas.length / porPagina));
+    vistaTabela.pagina = Math.max(0, Math.min(vistaTabela.pagina, paginas - 1));
+    const inicio = vistaTabela.pagina * porPagina;
+    const visiveis = linhas.slice(inicio, inicio + porPagina);
+
     $("legendaTabela").textContent = `Valores de ${ano} para os eixos escolhidos e a população.`;
-    d3.select("#tabelaDados thead").html(
-      `<tr><th scope="col">País</th><th scope="col">${D.META[estado.x].nome}</th>` +
-      `<th scope="col">${D.META[estado.y].nome}</th><th scope="col">População</th></tr>`);
-    d3.select("#tabelaDados tbody").selectAll("tr").data(linhas, d => d.iso3).join("tr")
-      .html(d => `<th scope="row">${d.pais}</th><td>${fmt(d[estado.x])}</td><td>${fmt(d[estado.y])}</td>` +
-        `<td>${fmtPop(d.populacao)}</td>`);
+    $("resumoTabela").textContent = linhas.length === 0
+      ? `Nenhum dos ${todas.length} países de ${ano} passa pelos filtros.`
+      : linhas.length === 1 ? `Mostrando 1 país` +
+        (linhas.length < todas.length ? ` (${todas.length} no total em ${ano}).` : ".")
+      : `Mostrando ${inicio + 1} a ${inicio + visiveis.length} de ${linhas.length} países` +
+        (linhas.length < todas.length ? ` (${todas.length} no total em ${ano}).` : ".");
+    $("paginaAtual").textContent = `Página ${vistaTabela.pagina + 1} de ${paginas}`;
+    $("paginaAnterior").disabled = vistaTabela.pagina === 0;
+    $("paginaSeguinte").disabled = vistaTabela.pagina >= paginas - 1;
+    $("paginaAnterior").closest("nav").hidden = paginas <= 1;
+
+    d3.select("#tabelaDados thead").selectAll("tr").data([0]).join("tr")
+      .selectAll("th").data(colunas, c => c.chave).join("th")
+      .attr("scope", "col")
+      .attr("class", c => c.texto ? "coluna-texto" : null)
+      .attr("aria-sort", c => c.chave !== vistaTabela.coluna ? null : vistaTabela.sentido > 0 ? "ascending" : "descending")
+      .html(c => {
+        const seta = c.chave !== vistaTabela.coluna ? "" : vistaTabela.sentido > 0 ? " ▲" : " ▼";
+        return `<button type="button" class="ordenar">${c.nome}<span aria-hidden="true">${seta}</span></button>`;
+      })
+      .on("click", (ev, c) => ordenarPor(c.chave, c.texto));
+
+    d3.select("#tabelaDados tbody").selectAll("tr").data(visiveis, d => d.iso3).join("tr")
+      .classed("acompanhado", d => estado.selecionados.has(d.iso3))
+      .html(d => colunas.map(c => {
+        const v = c.mostrar ? c.mostrar(d) : (c.valor(d) ?? "sem dado");
+        return c.chave === "pais" ? `<th scope="row">${v}</th>`
+          : `<td class="${c.texto ? "coluna-texto" : ""}">${v}</td>`;
+      }).join(""));
   }
 
   // ---------- O que os indicadores medem ----------

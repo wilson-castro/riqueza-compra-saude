@@ -70,7 +70,8 @@ A página tem três partes.
 - Uma história guiada em nove passos, em que um gráfico de bolhas muda conforme o texto rola.
 - Dois gráficos fixos, um da expectativa de vida na COVID-19 e outro que compara o Brasil com o seu
   grupo de renda ou a sua região.
-- Um painel livre com seis visões ligadas e uma tabela com os dados.
+- Um painel livre com seis visões ligadas e uma tabela com os dados. A tabela tem busca por país,
+  filtros de região e de grupo de renda, ordenação por coluna e páginas.
 
 As visões básicas do painel são as bolhas, as linhas no tempo e o ranking em barras. As especiais
 são a matriz de correlação, as coordenadas paralelas e o mapa coroplético, que pinta cada país pelo

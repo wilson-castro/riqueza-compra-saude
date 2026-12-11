@@ -93,7 +93,7 @@ export function fmt(v) {
 export function fmtPop(v) {
   if (v == null) return "sem dado";
   return v >= 1e9 ? pt.format(".2f")(v / 1e9) + " bi" : v >= 1e6 ? pt.format(".1f")(v / 1e6) + " mi"
-       : pt.format(",.0f")(v);
+       : v >= 1e3 ? pt.format(".1f")(v / 1e3) + " mil" : pt.format(",.0f")(v);
 }
 export const fmtR = r => r == null ? "sem dado" : pt.format("+.2f")(r);
 

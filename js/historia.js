@@ -93,12 +93,22 @@ export function iniciarHistoria(D) {
   const sobre = document.getElementById("sobreHistoria");
   const dialogoSobre = document.getElementById("dialogoSobre");
   document.getElementById("abrirSobre").addEventListener("click", () => dialogoSobre.showModal());
+  // Os botões "O que é correlação?" da história e do painel abrem a mesma janela.
+  const dialogoCorrelacao = document.getElementById("dialogoCorrelacao");
+  document.querySelectorAll(".abrir-correlacao").forEach(b => b.addEventListener("click", () => dialogoCorrelacao.showModal()));
+  document.getElementById("fecharCorrelacao").addEventListener("click", () => dialogoCorrelacao.close());
+  dialogoCorrelacao.addEventListener("click", ev => { if (ev.target === dialogoCorrelacao) dialogoCorrelacao.close(); });
+  // O botão do primeiro passo abre a mesma janela já na explicação da PPC.
+  document.querySelectorAll(".abrir-ppc").forEach(b => b.addEventListener("click", () => {
+    dialogoSobre.showModal();
+    document.getElementById("explicaPPC").scrollIntoView({ block: "start" });
+  }));
   document.getElementById("fecharSobre").addEventListener("click", () => dialogoSobre.close());
   // Clicar fora da janela também fecha.
   dialogoSobre.addEventListener("click", ev => { if (ev.target === dialogoSobre) dialogoSobre.close(); });
   let sobreDesenhado = "";
   function atualizarSobre(r) {
-    const eixo = c => `${D.META[c].nome}, em ${D.META[c].unidade}. Escala ${D.ehLog(c) ? "logarítmica, em que cada marca vale dez vezes a anterior" : "linear"}.`;
+    const eixo = c => `${D.META[c].nome}, em ${D.META[c].unidade}. Escala ${D.ehLog(c) ? "logarítmica, em que distâncias iguais multiplicam o valor pelo mesmo número. De 1 a 10 ocupa o mesmo espaço que de 10 a 100" : "linear"}.`;
     const corTexto = modoCor(estado) === "residuo"
       ? "Distância até a linha tracejada, que é a reta de tendência do ano. Laranja fica abaixo e azul-petróleo fica acima."
       : "Região do país, em cinco grupos.";
